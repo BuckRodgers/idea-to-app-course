@@ -1,6 +1,6 @@
 # 5. Working with AI well
 
-> **Goal:** get consistently good results from Claude Code and Gemini CLI by giving them context, working in small steps, and reviewing everything.
+> **Goal:** get consistently good results from Claude Code and Antigravity CLI by giving them context, working in small steps, and reviewing everything.
 
 The difference between people who build great apps with AI and people who end up with a tangled mess is rarely the model. It's the **process**.
 
@@ -23,7 +23,7 @@ AI agents start each session knowing nothing about your project. Instruction fil
 | Tool | File | Notes |
 |------|------|-------|
 | Claude Code | `CLAUDE.md` in the project root (plus `~/.claude/CLAUDE.md` for personal rules) | Supports `@path/to/file.md` imports |
-| Gemini CLI | `GEMINI.md` in the project root (plus `~/.gemini/GEMINI.md`) | Supports `@file.md` imports |
+| Antigravity CLI | `AGENTS.md` or `GEMINI.md` in the folder you start in and its parents, plus `.agents/rules/*.md` (personal: `~/.gemini/AGENTS.md`) | Reads `AGENTS.md` natively, so shared rules need no extra file |
 | Many tools | `AGENTS.md` | A shared convention; SlotSnap keeps its rules here |
 
 SlotSnap writes the rules once in `AGENTS.md` and imports them:
@@ -51,7 +51,7 @@ SlotSnap writes the rules once in `AGENTS.md` and imports them:
 For anything touching more than one file, ask for a plan first.
 
 - **Claude Code:** press **Shift+Tab** to enter *plan mode*. It reads and proposes but can't edit until you approve.
-- **Gemini CLI:** say *"Don't edit anything yet. List the files you'd change and what you'd do in each."*
+- **Antigravity CLI:** press Shift+Tab until it shows **plan** mode (or type `/plan …`), or say *"Don't edit anything yet. List the files you'd change and what you'd do in each."*
 
 A good plan names the files, describes the change in each, lists risks, and says how it will be tested. If the plan touches 12 files for a "small" change, stop and ask why.
 

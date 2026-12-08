@@ -47,7 +47,7 @@ This is the heart of the module. Put it in your calendar.
 | How often | Check | How |
 |-----------|-------|-----|
 | **Every commit** | No secrets in the diff; no `.env` files staged | `git diff --staged`; GitHub **secret scanning push protection** on |
-| **Every PR / feature** | AI security review of the change | Claude Code: `/security-review`; or ask Gemini: *"Review this diff for security issues: auth, data exposure, input validation, secrets."* |
+| **Every PR / feature** | AI security review of the change | Claude Code: `/security-review`; or ask Antigravity CLI (`agy`): *"Review this diff for security issues: auth, data exposure, input validation, secrets."* |
 | | New table/collection? RLS/rules added **and tested** | Attacker-fetch test / Rules Playground |
 | | New env var? Is it really safe to be public? | If it's a secret, it must not start with `VITE_` |
 | **Every sprint (weekly)** | Dependency vulnerabilities | `npm audit` (fix *high*/*critical* now); review **Dependabot** PRs |

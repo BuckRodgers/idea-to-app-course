@@ -11,7 +11,7 @@ git switch main                # come back to the latest version
 
 For each step you'll see: **the goal**, **the prompt** you could give your AI, **what was built**, **how it was checked**, and **the lesson**.
 
-> Two ways to use this module: (1) **read and explore** each tag, or (2) **rebuild it yourself** in a new folder, using the prompts with Claude Code or Gemini CLI and comparing your result with the tag.
+> Two ways to use this module: (1) **read and explore** each tag, or (2) **rebuild it yourself** in a new folder, using the prompts with Claude Code or Antigravity CLI and comparing your result with the tag.
 
 ---
 
@@ -181,7 +181,7 @@ Run tests before and after. They must stay green.
 - `autoComplete` on name/email (browsers can fill them in)
 - `robots.txt` and `llms.txt` (Lighthouse flagged robots.txt: on a single-page app, missing files return the app's HTML!)
 - `vercel.json` with security headers ([Module 15](./15-security.md))
-- `AGENTS.md`, `CLAUDE.md`, `GEMINI.md` and the `add-booking-field` skill ([Module 6](./06-ai-skills.md))
+- `AGENTS.md`, `CLAUDE.md`, `.agents/skills.json` and the `add-booking-field` skill ([Module 6](./06-ai-skills.md))
 
 ![The finished booking flow: form filled, taken 10:00 slot struck through, 14:00 selected](./images/booking-form-filled.png)
 

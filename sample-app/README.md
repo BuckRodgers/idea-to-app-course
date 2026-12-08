@@ -37,4 +37,4 @@ git switch main              # come back
 - `/?crash`: triggers the error screen in development (course Module 12)
 
 ## For AI assistants
-See `AGENTS.md` (read via `CLAUDE.md` and `GEMINI.md`) and the example skill in `.claude/skills/`.
+See `AGENTS.md` (read directly by Antigravity CLI and via `CLAUDE.md` by Claude Code) and the example skill in `.claude/skills/` (shared with Antigravity through `.agents/skills.json`).

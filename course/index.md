@@ -4,7 +4,7 @@ layout: home
 hero:
   name: Idea to App
   text: Build, launch and maintain your app with AI
-  tagline: From the first idea to paying customers, using Claude Code, Gemini CLI or Base44, with a real sample project to follow along.
+  tagline: From the first idea to paying customers, using Claude Code, Antigravity CLI or Base44, with a real sample project to follow along.
   image:
     src: /hero.png
     alt: The SlotSnap sample app

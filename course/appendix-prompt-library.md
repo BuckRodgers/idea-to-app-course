@@ -1,6 +1,6 @@
 # Appendix: Prompt library
 
-Copy, paste, fill in the `<placeholders>`. Works with Claude Code and Gemini CLI.
+Copy, paste, fill in the `<placeholders>`. Works with Claude Code and Antigravity CLI.
 
 ## Planning
 

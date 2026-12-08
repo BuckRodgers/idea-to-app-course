@@ -1,7 +1,7 @@
 # SlotSnap: instructions for AI coding assistants
 
-This file is read by AI tools (Claude Code via CLAUDE.md, Gemini CLI via GEMINI.md, and others
-that read AGENTS.md). Keep it short, true and up to date: it is the project's "onboarding doc".
+This file is read by AI tools (Claude Code via CLAUDE.md, and Antigravity CLI
+and others that read AGENTS.md directly). Keep it short, true and up to date: it is the project's "onboarding doc".
 
 ## What this is
 A one-page booking site for coaches. Vite + React 19 + TypeScript + Tailwind CSS v4.
