@@ -5,11 +5,14 @@ import App from './App.tsx'
 import { ConfigErrorScreen } from './components/ConfigErrorScreen'
 import { ErrorBoundary } from './components/ErrorBoundary'
 import { setUpData } from './data'
+import { installStaleDeployRecovery, markStartupSucceeded } from './lib/staleDeploy'
 
 const rootElement = document.getElementById('root')
 if (!rootElement) throw new Error('index.html is missing <div id="root">')
 
+installStaleDeployRecovery()
 const dataSetup = await setUpData(import.meta.env)
+if (dataSetup.ok) markStartupSucceeded()
 
 createRoot(rootElement).render(
   <StrictMode>

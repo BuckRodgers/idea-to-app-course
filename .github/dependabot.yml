@@ -1,0 +1,24 @@
+# Weekly dependency update pull requests, grouped so they don't flood the repo.
+# CI runs on each one; merge when green. See course Modules 15 and 17.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /sample-app
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 3
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
