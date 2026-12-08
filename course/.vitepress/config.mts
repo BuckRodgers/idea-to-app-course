@@ -117,7 +117,7 @@ export default defineConfig({
       text: 'Suggest an edit on GitHub',
     },
     footer: {
-      message: 'MIT licensed · Built with AI, reviewed by humans',
+      message: 'Course text <a href="/LICENSE">CC BY-NC-SA 4.0</a> · Code MIT · Built with AI, reviewed by humans',
     },
   },
 })

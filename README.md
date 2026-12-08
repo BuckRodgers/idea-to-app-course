@@ -74,4 +74,7 @@ Spotted something out of date? Tools change fast. Issues and pull requests are w
 
 ## License
 
-[MIT](LICENSE)
+- **Code** (`sample-app/`, `skills/`, `.github/`, and code snippets in the course): [MIT](LICENSE). Use it in your own apps, commercial or not.
+- **Course text and images** (`course/`): [CC BY-NC-SA 4.0](course/LICENSE.md). Share and adapt with credit, not for sale, and under the same license.
+
+Commercial use of the course material: open an issue to ask.
