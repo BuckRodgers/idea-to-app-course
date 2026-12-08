@@ -3,9 +3,14 @@
 import { useCallback, useEffect, useState } from 'react'
 import { BookingForm } from './components/BookingForm'
 import { BookingsPanel } from './components/BookingsPanel'
+import { CrashTest } from './components/CrashTest'
+import { LocalModeBanner } from './components/LocalModeBanner'
+import { OwnerLoginNote } from './components/OwnerLoginNote'
 import { Toast, type ToastMessage } from './components/Toast'
-import { bookingRepository } from './data'
+import type { BookingRepository } from './data/bookingRepository'
 import type { Booking } from './domain/booking'
+import type { DataBackend } from './lib/config'
+import { describeError, logger } from './lib/logger'
 
 const CURRENT_YEAR = new Date().getFullYear()
 
@@ -27,7 +32,12 @@ const FEATURES = [
   },
 ]
 
-export default function App() {
+interface AppProps {
+  repository: BookingRepository
+  backend: DataBackend
+}
+
+export default function App({ repository, backend }: AppProps) {
   const [bookings, setBookings] = useState<Booking[]>([])
   const [toast, setToast] = useState<ToastMessage | null>(null)
 
@@ -39,39 +49,51 @@ export default function App() {
 
   const refreshBookings = useCallback(async () => {
     try {
-      setBookings(await bookingRepository.listAll())
-    } catch {
-      showError('Could not load bookings.')
+      setBookings(await repository.listAll())
+    } catch (error) {
+      logger.warn('bookings.refresh_failed', describeError(error))
     }
-  }, [showError])
+  }, [repository])
 
   // Load bookings once when the page opens.
   useEffect(() => {
     let isCurrent = true
-    bookingRepository
+    if (backend !== 'local') return // remote owner view needs a login (exercise)
+    repository
       .listAll()
       .then((list) => {
         if (isCurrent) setBookings(list)
       })
-      .catch(() => showError('Could not load bookings.'))
+      .catch((error: unknown) => {
+        logger.error('bookings.load_failed', describeError(error))
+        showError('Could not load bookings.')
+      })
     return () => {
       isCurrent = false
     }
-  }, [showError])
+  }, [repository, backend, showError])
 
   async function handleBooked(booking: Booking) {
+    logger.info('booking.created', { date: booking.date, time: booking.time }) // no personal data
     showToast('success', `Booked! See you on ${booking.date} at ${booking.time}.`)
-    await refreshBookings()
+    if (backend === 'local') await refreshBookings()
   }
 
   async function handleRemove(id: string) {
-    await bookingRepository.remove(id)
-    showToast('success', 'Booking cancelled.')
-    await refreshBookings()
+    try {
+      await repository.remove(id)
+      showToast('success', 'Booking cancelled.')
+      await refreshBookings()
+    } catch (error) {
+      logger.error('booking.remove_failed', describeError(error))
+      showError('Could not cancel that booking.')
+    }
   }
 
   return (
     <div className="min-h-screen bg-white text-slate-800">
+      <CrashTest />
+      {backend === 'local' && <LocalModeBanner bookings={bookings} />}
       {/* HEADER / NAVBAR */}
       <header className="sticky top-0 z-10 border-b border-slate-200 bg-white/90 backdrop-blur">
         <nav className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
@@ -142,8 +164,12 @@ export default function App() {
           <div className="mx-auto max-w-5xl px-4 py-16">
             <h2 className="mb-8 text-center text-2xl font-bold text-slate-900">Book a session</h2>
             <div className="grid gap-8 md:grid-cols-[3fr_2fr]">
-              <BookingForm repository={bookingRepository} onBooked={handleBooked} onError={showError} />
-              <BookingsPanel bookings={bookings} onRemove={handleRemove} />
+              <BookingForm repository={repository} onBooked={handleBooked} onError={showError} />
+              {backend === 'local' ? (
+                <BookingsPanel bookings={bookings} onRemove={handleRemove} />
+              ) : (
+                <OwnerLoginNote backend={backend} />
+              )}
             </div>
           </div>
         </section>

@@ -1,0 +1,48 @@
+rules_version = '2';
+
+// Route B: Firebase Firestore security rules.
+// Deploy with: firebase deploy --only firestore:rules
+// (or paste into Firebase Console -> Firestore Database -> Rules -> Publish)
+//
+// Security model:
+//   slots/{date}_{time}  public may READ and CREATE (never update) -> no double-booking
+//   bookings/{id}        public may CREATE only; owners may read/delete
+//   owners/{uid}         create by hand in the console for your own user id
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isOwner() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/owners/$(request.auth.uid));
+    }
+
+    function isValidBooking(data) {
+      return data.keys().hasOnly(['name', 'email', 'date', 'time', 'notes', 'createdAt'])
+        && data.name is string && data.name.size() >= 2 && data.name.size() <= 80
+        && data.email is string && data.email.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$')
+        && data.date is string && data.date.matches('^\\d{4}-\\d{2}-\\d{2}$')
+        && data.time is string && data.time.matches('^\\d{2}:\\d{2}$')
+        && data.notes is string && data.notes.size() <= 500
+        && data.createdAt is string;
+    }
+
+    match /slots/{slotId} {
+      allow read: if true;
+      // Only CREATE is allowed. If the slot exists, the write is an update -> denied.
+      allow create: if request.resource.data.keys().hasOnly(['date', 'time'])
+        && slotId == request.resource.data.date + '_' + request.resource.data.time;
+      allow delete: if isOwner();
+    }
+
+    match /bookings/{bookingId} {
+      allow create: if isValidBooking(request.resource.data)
+        && existsAfter(/databases/$(database)/documents/slots/$(request.resource.data.date + '_' + request.resource.data.time));
+      allow read, delete: if isOwner();
+    }
+
+    match /owners/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+    }
+  }
+}
