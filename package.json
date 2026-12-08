@@ -1,0 +1,14 @@
+{
+  "name": "idea-to-app-course",
+  "private": true,
+  "type": "module",
+  "description": "Course site for 'Idea to App': build, launch and maintain an app with AI tools.",
+  "scripts": {
+    "docs:dev": "vitepress dev course",
+    "docs:build": "vitepress build course",
+    "docs:preview": "vitepress preview course"
+  },
+  "devDependencies": {
+    "vitepress": "^1.6.4"
+  }
+}

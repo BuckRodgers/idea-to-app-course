@@ -1,0 +1,194 @@
+# 12. Bugs, debugging & logging
+
+> **Goal:** find and fix bugs calmly with a repeatable method, write bug reports an AI can act on, and add logging so production problems leave clues.
+> **Practice:** the `bug-hunt` branch has three planted bugs. Answers at the end.
+
+Every app has bugs. Good builders aren't the ones without bugs; they're the ones with a **process**.
+
+## The debugging loop
+
+```text
+1. Reproduce  →  2. Isolate  →  3. Understand  →  4. Test  →  5. Fix  →  6. Verify
+```
+
+| Step | Question | Example (SlotSnap stale errors bug) |
+|------|----------|-------------------------------------|
+| **Reproduce** | Can I make it happen on purpose? | Submit empty form → type a name → "Please enter your name" is still there |
+| **Isolate** | Where exactly? What's the smallest case? | Only after a failed submit; any field |
+| **Understand** | *Why* does it happen? | Errors are set on submit and never cleared when a field changes |
+| **Test** | Can a test prove it? | "clears a field error as soon as the user edits that field": **fails** ❌ |
+| **Fix** | Smallest change for the root cause | Clear that field's error inside `update()` |
+| **Verify** | Test passes? Nothing else broke? | 27/27 tests pass ✅; checked in the browser |
+
+This bug was real: found while taking screenshots for this course.
+
+![Real bug: error messages still showing under corrected fields](./images/bug-stale-errors.png)
+
+**Why write the test first?** It proves you understood the bug, proves the fix works, and stops the bug coming back silently later (a *regression*).
+
+## Reading error messages
+
+Errors look scary but follow a pattern: **what went wrong**, then **where**.
+
+![A failing test in the terminal: expected "That date is in the past." but received undefined, at validation.test.ts line 34](./images/terminal-test-failure.png)
+
+Read it like this:
+
+1. **Which test?** `validateBooking > rejects a date in the past`
+2. **What was expected vs received?** Expected the message `"That date is in the past."`, got `undefined` (no error at all)
+3. **Where?** `validation.test.ts:34`, the line with the `^` pointer
+
+So: *a date in the past is being accepted.* Now you know what to look for.
+
+**Browser errors** look similar:
+
+```text
+Uncaught TypeError: Cannot read properties of undefined (reading 'map')
+    at BookingsPanel (BookingsPanel.tsx:22:20)
+```
+
+→ Something you called `.map` on was `undefined`, in `BookingsPanel.tsx` line 22. Usually data hasn't loaded yet or has a different shape than expected.
+
+## Your debugging tools
+
+| Tool | Open with | Use for |
+|------|-----------|---------|
+| **Console** | F12 → Console | Errors, warnings, log messages |
+| **Elements** | Right-click → Inspect | Which classes/styles apply; why something's invisible |
+| **Network** | F12 → Network | Failed requests (red), status codes (401/403 = permissions, 404 = wrong URL, 500 = server) |
+| **Application** | F12 → Application | localStorage, cookies |
+| **Terminal** | where `npm run dev` runs | Build errors, type errors |
+| **Tests** | `npm test` | Proving behaviour |
+| **git** | `git diff`, `git log`, `git bisect` | "It worked yesterday": what changed since? |
+
+**`git bisect`** is magic for "it used to work": it binary-searches your commits to find the one that introduced a bug. Ask your AI to walk you through it the first time.
+
+## Asking AI to fix a bug: the bug report template
+
+Vague: *"the booking doesn't work, fix it"* → the AI guesses, often wrongly. Use this (it's also in the [prompt library](./appendix-prompt-library.md)):
+
+```markdown
+## Bug
+<one sentence>
+
+## Steps to reproduce
+1. …
+2. …
+
+## Expected
+…
+
+## Actual
+… (paste the FULL error message / screenshot)
+
+## Environment
+Local / production · browser · data route (A/B/C) · commit or tag
+
+## What I've tried / suspect
+…
+
+## Instructions
+Find the ROOT CAUSE and explain it before changing code.
+Write a failing test that reproduces it, then make the smallest fix.
+Run all tests and show me the real output.
+```
+
+**If the AI goes in circles** (third attempt, same bug): stop. `git restore .` to undo its attempts, start a **new session**, and give it the bug report plus what *didn't* work.
+
+## Logging: leave clues for future you
+
+When a customer says "it didn't work" in production, you can't press F12 on their computer. Logs are how you find out what happened.
+
+SlotSnap's tiny logger ([`src/lib/logger.ts`](../sample-app/src/lib/logger.ts)) writes **structured** entries: a timestamp, a level, an **event name** and **context**:
+
+```ts
+logger.info('booking.created', { date: booking.date, time: booking.time })
+logger.error('supabase.create_failed', { code: error.code, message: error.message })
+```
+
+```text
+[2026-12-08T14:01:30.234Z] INFO booking.created { date: '2026-12-15', time: '10:00' }
+```
+
+### Log levels
+
+| Level | When | In production? |
+|-------|------|----------------|
+| `debug` | Detailed step-by-step info while developing | ❌ off |
+| `info` | Normal important events ("booking created") | Usually off in the browser |
+| `warn` | Something odd but handled ("corrupted local data ignored") | ✅ |
+| `error` | Something failed ("could not save booking") | ✅ always |
+
+### Logging rules
+
+- ✅ **Event names** you can search: `area.what_happened` (`booking.created`, `supabase.list_failed`)
+- ✅ **Ids, dates, error codes**, which browser/route
+- ❌ **Never** passwords, tokens, API keys, full card numbers
+- ❌ **Avoid personal data** (names, emails, notes). SlotSnap logs the date and time of a booking, not who made it
+- ❌ Don't log inside tight loops (noise and cost)
+- ❌ Never swallow errors silently: `catch {}` with nothing inside hides bugs forever
+
+### When things crash: the error boundary
+
+React's **error boundary** catches a crash and shows a friendly screen instead of a blank white page. SlotSnap's also logs the crash and offers **Copy details** (the recent log entries, URL and browser) so a customer can send you something useful. Try it in development with <http://localhost:5173/?crash>:
+
+![SlotSnap's error screen with Reload and Copy details buttons](./images/error-boundary.png)
+
+### Going further in production
+
+The browser console only helps when *you* are the user. For real customers, send errors somewhere you can see them:
+
+| Tool | What it does |
+|------|-------------|
+| [Sentry](https://sentry.io) | Error tracking with stack traces, browser info, release tracking (free tier) |
+| Vercel Logs / Observability | Logs from serverless functions and deployments |
+| Supabase **Logs** / Firebase **Cloud Logging** | Database, auth and API logs, great for permission errors |
+
+A good first step: ask your AI to *"send logger.error entries to Sentry, without personal data."*
+
+---
+
+## 🐞 Bug hunt
+
+```bash
+git switch bug-hunt
+cd sample-app && npm test && npm run dev
+```
+
+Three bugs are planted:
+
+1. **One breaks a test.** Read the failure carefully.
+2. **One only shows when you use the app.** Make a booking, then try booking the *same time* on a *different* date.
+3. **One is purely visual.** Scroll to the form. Something's missing.
+
+![Spot the bug: the booking form with no visible submit button](./images/bug-hunt-spot-the-bug.png)
+
+Use the loop: reproduce → isolate → understand → **test** → fix → verify. Try writing a bug report for #2 and give it to your AI.
+
+Also in the main branch, a **real known issue** listed in `AGENTS.md`:
+
+4. **You can book a time earlier today that has already passed** (e.g. 09:00 when it's 15:00).
+
+Come back to `main` with `git switch main` when you're done.
+
+<details>
+<summary><strong>Bug hunt answers (try first!)</strong></summary>
+
+**Bug 1: date validation off by one month.**
+`src/domain/booking.ts` → `toLocalISODate` uses `now.getMonth()` without `+ 1`. JavaScript months start at **0** (January = 0), so "today" was calculated as a month earlier and past dates were accepted. The test `rejects a date in the past` caught it.
+*Fix:* `String(now.getMonth() + 1).padStart(2, '0')`. *Lesson:* run the tests; read expected vs received.
+
+**Bug 2: booking a time blocks that time on every date.**
+`src/data/localBookingRepository.ts` → the clash check uses `||` (OR) instead of `&&` (AND): `b.date === input.date || b.time === input.time`. **No test caught it**, because none booked the same time on two different dates.
+*Fix:* use `&&`, **and add the missing test**: "allows the same time on different dates". *Lesson:* passing tests don't prove there are no bugs; every bug you find should leave a new test behind.
+
+**Bug 3: the Confirm booking button is invisible.**
+`src/components/BookingForm.tsx` → `bg-brand-60` instead of `bg-brand-600`. Tailwind ignores class names it doesn't know, so the button has white text on no background. Inspecting the element shows the class with no matching style; `getComputedStyle` shows `background-color: rgba(0, 0, 0, 0)`.
+*Fix:* `bg-brand-600`. *Lesson:* for visual bugs, Inspect first. (Ask your AI to add a test that the submit button is visible, or rely on a visual regression tool.)
+
+**Issue 4: past times today can be booked.**
+`validateBooking` only compares *dates*. *Fix idea:* if `date === today`, reject times earlier than now (plus a buffer), and grey them out in the form. Write the test first with a fixed `now`, like the existing validation tests do.
+
+</details>
+
+**Next:** [Module 13: Principles: patterns, refactoring, UI/UX →](./13-principles.md)
