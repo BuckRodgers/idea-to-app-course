@@ -71,4 +71,6 @@ Measure (analytics, errors) → Talk (users, support emails) → Decide (backlog
 - Use the [prompt library](./appendix-prompt-library.md) and [cheat sheets](./appendix-cheatsheets.md) as daily references.
 - Keep your `LEARNINGS.md`, `AGENTS.md` and skills growing; they're your compounding advantage.
 
-🎉 **You've finished the course.** Now go build the thing.
+🎉 **You've launched.** One module left: how to keep shipping without upsetting the people now paying you.
+
+**Next:** [Module 17: After launch →](./17-after-launch.md)

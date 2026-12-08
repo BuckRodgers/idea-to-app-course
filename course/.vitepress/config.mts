@@ -3,12 +3,12 @@ import { defineConfig } from 'vitepress'
 const REPO_URL = 'https://github.com/BuckRodgers/idea-to-app-course'
 
 /**
- * Course pages link to sample-app files with relative paths like
+ * Course pages link to repo files (sample-app, skills, .github) with relative paths like
  * ../sample-app/AGENTS.md so they work when read on GitHub. On the website
  * those files don't exist, so point them at the same file on GitHub instead.
  */
 function rewriteRepoLinks(href: string): string {
-  const match = href.match(/^\.\.\/(sample-app.*)$/)
+  const match = href.match(/^\.\.\/((?:sample-app|skills|\.github)(?:\/.*)?)$/)
   if (!match) return href
   const path = match[1]
   const isFolder = !/\.[a-z]+$/i.test(path)
@@ -63,6 +63,7 @@ export default defineConfig({
         items: [
           { text: '3. Choosing tools', link: '/03-choosing-tools' },
           { text: '4. Workstation', link: '/04-workstation' },
+          { text: '4b. Version control (GitHub)', link: '/04b-github-version-control' },
           { text: '5. Working with AI', link: '/05-working-with-ai' },
           { text: '6. AI skills', link: '/06-ai-skills' },
         ],
@@ -96,6 +97,7 @@ export default defineConfig({
           { text: '14. Sprints', link: '/14-sprints' },
           { text: '15. Security', link: '/15-security' },
           { text: '16. Launch', link: '/16-launch' },
+          { text: '17. After launch', link: '/17-after-launch' },
         ],
       },
       {
