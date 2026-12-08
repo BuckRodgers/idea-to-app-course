@@ -35,6 +35,13 @@ export function BookingForm({ repository, onBooked, onError }: BookingFormProps)
 
   function update<K extends keyof NewBooking>(field: K, value: NewBooking[K]) {
     setValues((previous) => ({ ...previous, [field]: value }))
+    // Bug fix: a stale error next to a corrected field confuses people.
+    // Clear just this field's error; the others stay until they are fixed.
+    setErrors((previous) => {
+      if (!previous[field]) return previous
+      const { [field]: _removed, ...rest } = previous
+      return rest
+    })
   }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -69,7 +76,7 @@ export function BookingForm({ repository, onBooked, onError }: BookingFormProps)
     <form onSubmit={handleSubmit} noValidate className="space-y-5 rounded-2xl bg-white p-6 shadow-md">
       <div>
         <label htmlFor="name" className="block text-sm font-medium">Your name</label>
-        <input id="name" className={inputClass('name')} value={values.name}
+        <input id="name" autoComplete="name" className={inputClass('name')} value={values.name}
           onChange={(e) => update('name', e.target.value)}
           aria-invalid={Boolean(errors.name)} aria-describedby="name-error" />
         <FieldError id="name-error" message={errors.name} />
@@ -77,7 +84,7 @@ export function BookingForm({ repository, onBooked, onError }: BookingFormProps)
 
       <div>
         <label htmlFor="email" className="block text-sm font-medium">Email</label>
-        <input id="email" type="email" className={inputClass('email')} value={values.email}
+        <input id="email" type="email" autoComplete="email" className={inputClass('email')} value={values.email}
           onChange={(e) => update('email', e.target.value)}
           aria-invalid={Boolean(errors.email)} aria-describedby="email-error" />
         <FieldError id="email-error" message={errors.email} />
@@ -99,17 +106,20 @@ export function BookingForm({ repository, onBooked, onError }: BookingFormProps)
         <legend className="block text-sm font-medium">Time</legend>
         <div className="mt-2 flex flex-wrap gap-2">
           {TIME_SLOTS.map((slot) => {
-            const isTaken = takenTimes.includes(slot)
+            const isTaken = Boolean(values.date) && takenTimes.includes(slot)
             const isSelected = values.time === slot
+            // UX fix (step 4): only TAKEN slots are struck through. Before a date is
+            // picked the slots are simply faded, so they don't look "fully booked".
             return (
               <button key={slot} type="button" disabled={isTaken || !values.date}
                 onClick={() => update('time', slot)}
                 aria-pressed={isSelected}
+                aria-label={isTaken ? `${slot} (taken)` : slot}
                 className={`rounded-lg border px-3 py-1.5 text-sm transition ${
                   isSelected
                     ? 'border-brand-600 bg-brand-600 text-white'
                     : 'border-slate-300 bg-white hover:border-brand-500'
-                } disabled:cursor-not-allowed disabled:opacity-40 disabled:line-through`}
+                } disabled:cursor-not-allowed disabled:opacity-40 ${isTaken ? 'line-through' : ''}`}
               >
                 {slot}
               </button>

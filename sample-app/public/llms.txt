@@ -1,0 +1,6 @@
+# SlotSnap
+
+> A simple booking page for coaches, tutors and therapists. Sample project for the Idea to App course.
+
+- [Book a session](/#book): pick a date and time, enter name and email.
+- [UI anatomy](/anatomy): a labelled guide to front-end vocabulary.

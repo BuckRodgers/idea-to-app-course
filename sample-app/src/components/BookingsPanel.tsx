@@ -1,4 +1,5 @@
 import type { Booking } from '../domain/booking'
+import { formatBookingDate } from '../lib/format'
 
 interface BookingsPanelProps {
   bookings: Booking[]
@@ -23,7 +24,7 @@ export function BookingsPanel({ bookings, onRemove }: BookingsPanelProps) {
               <div>
                 <p className="font-medium">{b.name}</p>
                 <p className="text-sm text-slate-600">
-                  {b.date} at {b.time}
+                  {formatBookingDate(b.date)} at {b.time}
                 </p>
                 <p className="text-xs text-slate-500">{b.email}</p>
               </div>

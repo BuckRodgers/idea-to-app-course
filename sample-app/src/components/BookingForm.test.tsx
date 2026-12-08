@@ -22,6 +22,18 @@ describe('BookingForm', () => {
     expect(onBooked).not.toHaveBeenCalled()
   })
 
+  it('clears a field error as soon as the user edits that field', async () => {
+    const { user } = setup()
+    await user.click(screen.getByRole('button', { name: /confirm booking/i }))
+    expect(screen.getByText('Please enter your name.')).toBeInTheDocument()
+
+    await user.type(screen.getByLabelText(/your name/i), 'Sam')
+
+    expect(screen.queryByText('Please enter your name.')).not.toBeInTheDocument()
+    // Other fields keep their errors until they are fixed too.
+    expect(screen.getByText('Please enter a valid email address.')).toBeInTheDocument()
+  })
+
   it('books a slot when the form is valid', async () => {
     const { user, onBooked, repository } = setup()
     const today = toLocalISODate(new Date())
@@ -35,5 +47,16 @@ describe('BookingForm', () => {
 
     expect(onBooked).toHaveBeenCalledOnce()
     expect(await repository.takenTimes(today)).toEqual(['16:00'])
+  })
+
+  it('marks taken slots for screen readers and disables them', async () => {
+    const { user, repository } = setup()
+    const today = toLocalISODate(new Date())
+    await repository.create({ name: 'Alex', email: 'a@example.com', date: today, time: '09:00', notes: '' })
+
+    await user.type(screen.getByLabelText(/date/i), today)
+
+    expect(await screen.findByRole('button', { name: '09:00 (taken)' })).toBeDisabled()
+    expect(screen.getByRole('button', { name: '10:00' })).toBeEnabled()
   })
 })
