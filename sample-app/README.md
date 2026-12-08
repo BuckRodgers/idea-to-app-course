@@ -38,3 +38,11 @@ git switch main              # come back
 
 ## For AI assistants
 See `AGENTS.md` (read via `CLAUDE.md` and `GEMINI.md`) and the example skill in `.claude/skills/`.
+
+---
+
+## 🐞 You are on the `bug-hunt` branch
+
+Three bugs have been planted in this branch. Find and fix them using course Module 12.
+Hints: one breaks a test, one only shows up when you use the app, and one is purely visual.
+Answers: `course/12-bugs-and-logging.md`, "Bug hunt answers" (try first!).

@@ -35,7 +35,7 @@ export class SlotTakenError extends Error {
 /** Today's date as YYYY-MM-DD in the user's local timezone. */
 export function toLocalISODate(now: Date): string {
   const year = now.getFullYear()
-  const month = String(now.getMonth() + 1).padStart(2, '0')
+  const month = String(now.getMonth()).padStart(2, '0')
   const day = String(now.getDate()).padStart(2, '0')
   return `${year}-${month}-${day}`
 }

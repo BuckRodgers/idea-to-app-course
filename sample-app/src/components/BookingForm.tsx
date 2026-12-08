@@ -140,7 +140,7 @@ export function BookingForm({ repository, onBooked, onError }: BookingFormProps)
       </div>
 
       <button type="submit" disabled={isSubmitting}
-        className="w-full rounded-xl bg-brand-600 px-4 py-3 font-semibold text-white hover:bg-brand-700 disabled:opacity-60">
+        className="w-full rounded-xl bg-brand-60 px-4 py-3 font-semibold text-white hover:bg-brand-700 disabled:opacity-60">
         {isSubmitting ? 'Booking…' : 'Confirm booking'}
       </button>
     </form>

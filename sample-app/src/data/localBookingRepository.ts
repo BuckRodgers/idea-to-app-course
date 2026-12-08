@@ -33,7 +33,7 @@ export class LocalBookingRepository implements BookingRepository {
 
   async create(input: NewBooking): Promise<Booking> {
     const existing = this.read()
-    const clash = existing.some((b) => b.date === input.date && b.time === input.time)
+    const clash = existing.some((b) => b.date === input.date || b.time === input.time)
     if (clash) throw new SlotTakenError(input.date, input.time)
 
     const booking: Booking = {
