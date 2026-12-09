@@ -130,6 +130,23 @@ Ask the *other* AI for a review: *"Here's a diff. Review it for bugs, security i
 - **Point at files** ("look at `src/data/index.ts`") instead of "look at everything".
 - **Cheaper models for simple jobs** (renames, copy changes), the best model for planning and tricky bugs.
 
+## 12 habits for getting more from Claude (the app)
+
+The terminal tools are for building. The Claude app (desktop, web and mobile) is where much of the planning, writing and research happens. Habits that pay off:
+
+1. **Use the desktop app** rather than a browser tab: it can work with your files and other apps.
+2. **Check your privacy settings, turn on memory, then let Claude interview you for 15 minutes** about how you work. Settings → Privacy controls whether your chats can be used to train models.
+3. **Pick the model for the job:** Sonnet for everyday work, Opus when the job needs deeper thinking, Haiku for quick errands.
+4. **Web search for a quick answer, Research for a full report** with its sources.
+5. **Put your business in a Project:** who you are, who you serve, how you write. You stop re-explaining yourself in every chat.
+6. **Turn anything you do often into a skill** ([Module 6](./06-ai-skills.md)), so it's done the same way every time.
+7. **One skill per task**, then chain them into a workflow (research → outline → draft → edit).
+8. **Connect the tools you already use** (email, calendar, Drive) so Claude works from your real, live information.
+9. **No connector? Use Claude in Chrome.** It uses websites the way you would: clicks, types, reads the page.
+10. **Ask for the finished thing:** the dashboard, the slide deck, the spreadsheet. Not a paragraph about how to make one.
+11. **Hitting your usage limit? Start a new chat for each task.** Long threads re-read everything and burn through your allowance.
+12. **Start with the job you hate most.** That's where you'll feel the time saved first.
+
 ## 🧪 Exercise
 
 1. Read SlotSnap's `AGENTS.md`, then write one for your own project.

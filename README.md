@@ -26,7 +26,7 @@ git clone https://github.com/BuckRodgers/idea-to-app-course.git
 cd idea-to-app-course/sample-app
 npm install
 npm run dev          # open the printed URL, usually http://localhost:5173
-npm test             # 30 tests
+npm test             # 35 tests
 ```
 
 **SlotSnap** is a booking page for coaches: Vite + React + TypeScript + Tailwind CSS v4, with one data layer and three interchangeable backends (localStorage, Supabase, Firebase Firestore). It runs in local mode out of the box.

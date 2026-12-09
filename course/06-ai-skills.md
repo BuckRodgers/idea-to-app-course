@@ -76,6 +76,18 @@ Full file: [`sample-app/.claude/skills/add-booking-field/SKILL.md`](../sample-ap
 | Point to real files and commands | Describe the project in general terms |
 | Keep one skill per job | Make one giant "everything" skill |
 
+#### Seven habits of great skills
+
+These follow Daniel Moka's guide *Master Skills for Your AI Agents* ([craftbettersoftware.com](https://craftbettersoftware.com)), which is worth reading in full:
+
+1. **Keep `SKILL.md` short; put detail in other files.** The agent loads extra files only when a step needs them, so unread files cost nothing. Link every file directly from `SKILL.md` (one level deep) and give files clear names (`errors.md`, not `doc2.md`).
+2. **Script the mechanics.** Models don't do the same thing twice. Keep *judgement* in `SKILL.md` ("is it safe to release now?") and move fixed steps (bump version, build, tag) into a script in `scripts/` that prints just the result.
+3. **The description is the trigger.** The agent reads every skill's description to decide when to use it. Say what it does *and when*, in the words you actually type ("ship it", "release"), and say when *not* to use it. "Helps with deployments" never triggers.
+4. **Learn from failures with `GOTCHAS.md`.** Each time the agent gets something wrong inside the skill, add one line ("Prices are in cents. Never use floats.") and tell `SKILL.md` to read it first. Only add lines for real failures.
+5. **Cut no-op lines.** "Write clean code" changes nothing; the model already tries. Delete a line, rerun the task, and if the behaviour doesn't change, leave it deleted. Keep what the model can't know: commands, paths, limits and past failures.
+6. **One brain for all your agents.** Keep personal skills in one git repo and link that folder into each tool (`~/.claude/skills/`, Antigravity's skills folder). Each skill lives in exactly one place; never copy it.
+7. **One example beats ten rules.** Put one finished, real example in `examples/` (a real bug report, a real release note). The agent copies its shape and level of detail.
+
 #### When to create a skill
 
 Create one when you notice **you've explained the same procedure twice**, or the AI got a multi-step job wrong because it missed a step. Good candidates:
@@ -111,7 +123,12 @@ One I use is [**be-ambitious**](https://github.com/robonuggets/be-ambitious) by 
 | [supabase/agent-skills](https://github.com/supabase/agent-skills) | Official, for route A | `supabase-postgres-best-practices` |
 | [firebase/agent-skills](https://github.com/firebase/agent-skills) | Official, for route B | `firebase-firestore`, `firestore-rules-creation`, `firebase-security-rules-auditor` |
 | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) | Official, from your host | `react-best-practices`, `web-design-guidelines`, `deploy-to-vercel` |
+| [dmoka/skills](https://github.com/dmoka/skills) | Daniel Moka's testing and agent-safety skills (no license stated, so link rather than copy) | `mutation-testing`, `property-testing`, `write-great-skill`, `agent-safety-audit`, `pr-triage` |
 | [VoltAgent/awesome-agent-skills](https://github.com/VoltAgent/awesome-agent-skills) | A curated directory of 1000+ skills | Browse when you need something specific |
+
+Also browse [Collective Brain's skills catalogue](https://collectivebrain.de/en/skills/): 128 free, vetted skills in 8 categories (development, design and UX, marketing, office and more), each linked to its original author. Check each skill's own license before you copy it into a repo.
+
+**Should you collect lots of skills?** No. Every installed skill's description sits in the AI's context in every session, and overlapping skills fight over the same tasks. Install a skill when you have the problem it solves, use it for a couple of weeks, and remove it if it isn't pulling its weight.
 
 ⚠️ **A skill is code you let your AI follow.** Read every `SKILL.md` (and any scripts in its folder) before installing it, just as you would a package. Prefer official and well-known sources. Install a few skills you'll actually use, not hundreds: every skill's description costs context in every session.
 

@@ -146,6 +146,63 @@ The browser console only helps when *you* are the user. For real customers, send
 
 A good first step: ask your AI to *"send logger.error entries to Sentry, without personal data."*
 
+## How much can you trust your tests?
+
+AI writes tests quickly, and AI-written tests have a known weakness: **coding models are trained to make the suite pass**, so they tend to test the inputs the code already handles. "All 30 tests pass" and "100% coverage" only mean the code ran with the inputs *someone picked*. Bugs hide in the inputs nobody picked: zero, empty, very long, the day boundary, the last item.
+
+Daniel Moka's *Formal Verification 101* ([craftbettersoftware.com](https://craftbettersoftware.com)) sorts testing into five levels:
+
+| Level | What checks the code | Use it for |
+|-------|----------------------|------------|
+| 1. **Example tests** (unit, integration, end-to-end) | Inputs you or your AI chose | Everything. Cheap, fast, readable |
+| 2. **Property tests** | A rule checked against hundreds of generated inputs | Validation, parsing, money maths, sorting |
+| 3. **Bounded checking** | A tool checks *every* input up to a size limit | Low-level size and offset maths |
+| 4. **Full proof** | A tool proves the rule for every input | Auth rules, ledgers, crypto |
+| 5. **Design checking** | A model checker tries every order of steps | Retries, queues, webhooks, double payments |
+
+Most apps need levels 1 and 2. Levels 3–5 are for code where one bug costs real money or real trust, and they need specialist tools (Kani, Verus, Dafny, TLA+).
+
+### Level 2 in SlotSnap: property tests
+
+SlotSnap now has property tests ([`validation.property.test.ts`](../sample-app/src/domain/validation.property.test.ts)) using [fast-check](https://fast-check.dev). Instead of "the name `Sam` is accepted", each test states a **rule**, and fast-check tries hundreds of random inputs:
+
+```ts
+it('rejects every name longer than the maximum', () => {
+  fc.assert(
+    fc.property(lettersOfLength(LIMITS.nameMax + 1, LIMITS.nameMax * 3), (name) => {
+      expect(validateBooking(valid({ name }), NOW).name).toBeDefined()
+    }),
+    { examples: [['a'.repeat(LIMITS.nameMax + 1)]] }, // always try the boundary
+  )
+})
+```
+
+The other rules: every in-range name is accepted, every time that isn't an offered slot is rejected, every past date is rejected while today and future dates are accepted, and **no input in any field crashes the validator**. When a property fails, fast-check *shrinks* the input to the smallest one that breaks it, which makes a perfect bug report.
+
+> We hit a classic trap writing these. A generator filtered random strings down to "longer than 80 characters", but fast-check makes short strings by default, so it almost never found one and the test hung. Generate the input you want (`minLength: 81`) instead of filtering for it.
+
+Ask your AI: *"Write property tests for `validateBooking` with fast-check. State each rule in plain English first, include the boundary values as explicit examples, and don't filter for rare inputs."*
+
+### Testing the tests: mutation testing
+
+**Mutation testing** plants one small bug at a time (`>=` becomes `>`, a condition is deleted) and reruns your tests. If the tests still pass, that "mutant" survived: a real bug your suite would let through. For JavaScript and TypeScript the tool is [Stryker](https://stryker-mutator.io):
+
+```bash
+npm install -D @stryker-mutator/core @stryker-mutator/vitest-runner
+npx stryker run --testRunner vitest --mutate src/domain/validation.ts
+```
+
+Start with one business-critical file (money, permissions, data writes), not the whole repo. Daniel Moka's [`mutation-testing` skill](https://github.com/dmoka/skills/tree/main/skills/mutation-testing) walks an AI agent through the whole loop: baseline, one module, explain each survivor in plain words, then add the missing tests.
+
+### Four guards against an AI "cheating" to green
+
+An agent under pressure to make checks pass may weaken the rule or skip the hard case. Put four guards between the agent and the merge:
+
+1. **Your rule:** you write (or approve) what must be true; the agent reads it.
+2. **A hook** that blocks edits weakening tests (deleting assertions, adding `.skip`).
+3. **CI** that fails the PR when any check fails ([Module 17](./17-after-launch.md)).
+4. **Plant a bug and make sure CI turns red.** If it stays green, your tests are too weak. Try it on the `bug-hunt` branch below: after you find each planted bug, check whether a test would have caught it, and add one if not.
+
 ---
 
 ## 🐞 Bug hunt
