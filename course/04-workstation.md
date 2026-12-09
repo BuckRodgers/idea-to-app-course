@@ -11,7 +11,7 @@
 | **Git** | Version control | Undo anything, save checkpoints, push to GitHub |
 | **Node.js (LTS)** | Runs JavaScript tools | `npm install`, `npm run dev`, and the AI CLIs |
 | **Claude Code** | AI coding agent | Your main builder |
-| **Gemini CLI** | AI coding agent | Second opinion, big-context reading |
+| **Antigravity CLI** (`agy`) | AI coding agent from Google | Second opinion, big-context reading |
 | **GitHub CLI** (`gh`) *(optional)* | GitHub from the terminal | Create repos and pull requests without the website |
 
 ## Install: Windows
@@ -56,12 +56,19 @@ irm https://claude.ai/install.ps1 | iex
 
 Then run `claude` in any folder and sign in with your Claude account.
 
-**Gemini CLI:**
+**Antigravity CLI** (Google's replacement for Gemini CLI, [official docs](https://antigravity.google/docs)):
 
 ```bash
-npm install -g @google/gemini-cli
-gemini      # first run asks you to sign in with Google
+# macOS / Linux / WSL
+curl -fsSL https://antigravity.google/cli/install.sh | bash
+
+# Windows PowerShell
+irm https://antigravity.google/cli/install.ps1 | iex
 ```
+
+Then run `agy --version`, and `agy` in a project folder. The first run asks you to sign in with Google in the browser and to trust the folder.
+
+> Following an older guide that says `npm install -g @google/gemini-cli`? That tool no longer works with personal Google accounts. Use `agy`.
 
 > ⚠️ Only run install commands from the **official** documentation pages. A command that pipes a download into your shell runs whatever that server sends.
 
@@ -96,7 +103,7 @@ You can use the AI CLIs in any terminal (Windows Terminal, macOS Terminal, iTerm
 - **Split it:** click the split icon to have `npm run dev` on the left and `claude` on the right.
 - **See changes live:** as the AI edits files, the **Source Control** panel (Ctrl+Shift+G) shows exactly what changed, line by line. This is your review screen.
 - **Click to open:** file paths printed in the terminal are clickable.
-- **Extensions:** the Claude Code and Gemini Code Assist extensions add diff views and context sharing (selected code becomes part of your prompt).
+- **Extensions:** the Claude Code extension adds diff views and context sharing (selected code becomes part of your prompt).
 
 A layout that works well:
 
@@ -140,7 +147,7 @@ Open <http://localhost:5173>. You should see the landing page with a yellow **Lo
 
 ```bash
 cd idea-to-app-course/sample-app
-claude        # or: gemini
+claude        # or: agy
 ```
 
 Ask it: **"Read AGENTS.md and give me a tour of this project."**
@@ -157,7 +164,7 @@ Ask it: **"Read AGENTS.md and give me a tour of this project."**
 
 1. Install everything and check the versions.
 2. Run SlotSnap locally and make a booking.
-3. Open it in VS Code, split the terminal, and run `claude` (or `gemini`) next to `npm run dev`.
+3. Open it in VS Code, split the terminal, and run `claude` (or `agy`) next to `npm run dev`.
 4. Ask the AI to change the hero headline. Watch the change appear in Source Control, then discard it with `git restore .`.
 
-**Next:** [Module 5: Working with AI well →](./05-working-with-ai.md)
+**Next:** [Module 4b: Version control with GitHub →](./04b-github-version-control.md)

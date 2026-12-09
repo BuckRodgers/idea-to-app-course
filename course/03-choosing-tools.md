@@ -19,11 +19,13 @@ You describe the app in a chat box and get a working app in the browser, often w
 | Internal tools and simple apps | Costs can rise with usage (credits per message) |
 | People who never want to see code | Complex logic gets harder as the app grows |
 
-**Use them to test the idea.** Many people prototype in Base44 or Lovable, prove demand, then rebuild "properly" with a coding agent, or export the code (where supported) and continue in Claude Code or Gemini CLI.
+**Use them to test the idea.** Many people prototype in Base44 or Lovable, prove demand, then rebuild "properly" with a coding agent, or export the code (where supported) and continue in Claude Code or Antigravity CLI.
 
 ### 2. AI coding agents in the terminal (this course's main focus)
 
-**Examples:** [Claude Code](https://www.anthropic.com/claude-code), [Gemini CLI](https://github.com/google-gemini/gemini-cli), OpenAI Codex CLI
+**Examples:** [Claude Code](https://www.anthropic.com/claude-code), [Google Antigravity CLI](https://antigravity.google/docs) (`agy`), OpenAI Codex CLI
+
+> 📌 **Gemini CLI → Antigravity CLI (2026).** Google replaced Gemini CLI with **Antigravity CLI**, started with `agy`. Gemini CLI stopped serving personal Google accounts on 18 June 2026 (it remains only for some enterprise and API-key setups). If an older tutorial says `npm install -g @google/gemini-cli` or `gemini`, use `agy` instead; `agy plugin import gemini` converts old extensions. `GEMINI.md` and `AGENTS.md` still work unchanged.
 
 They run in a terminal on *your* computer, read and edit the files in *your* project, and run commands (tests, builds, git). You own all the code.
 
@@ -36,31 +38,31 @@ They run in a terminal on *your* computer, read and edit the files in *your* pro
 
 ### 3. AI inside an editor (IDE)
 
-**Examples:** VS Code with the Claude Code or Gemini Code Assist extensions, GitHub Copilot, Cursor, Windsurf
+**Examples:** VS Code with the Claude Code extension, Google's Antigravity editor (a full IDE), GitHub Copilot, Cursor, Windsurf
 
 Same idea as the terminal agents, but built into the code editor with inline suggestions and diff views.
 
 > **Terminal or editor?** Both. The terminal agents run perfectly **inside VS Code's built-in terminal**, so you get the agent *and* a file explorer, diff viewer and git panel in one window. [Module 4](./04-workstation.md) sets this up.
 
-## Claude vs Gemini: how to use both nicely
+## Claude Code vs Antigravity CLI: how to use both nicely
 
 You don't have to pick one. Many builders use both.
 
-| | Claude Code | Gemini CLI |
+| | Claude Code | Antigravity CLI (`agy`) |
 |---|---|---|
 | Made by | Anthropic | Google |
-| Install | Native installer or npm ([Module 4](./04-workstation.md)) | `npm install -g @google/gemini-cli` |
-| Project instructions file | `CLAUDE.md` | `GEMINI.md` |
-| Strengths people report | Careful multi-file changes, planning, following project rules | Very large context window (reads lots of files at once), generous free tier, Google Search grounding |
-| Plan before editing | Plan mode (Shift+Tab) | Ask it to plan first; approve each tool call |
-| Extending it | Skills, slash commands, hooks, MCP servers, subagents | Extensions, custom commands, MCP servers |
-| Pricing (check current) | Claude subscription (Pro/Max) or API usage | Free tier with a Google account; paid via Google AI plans or API |
+| Install | Native installer ([Module 4](./04-workstation.md)) | Native installer ([Module 4](./04-workstation.md)); no Node.js needed |
+| Project instructions file | `CLAUDE.md` | `AGENTS.md` (also `GEMINI.md`, `.agents/rules/`) |
+| Strengths people report | Careful multi-file changes, planning, following project rules | Very large context window, Gemini models plus some third-party models, free quota with a Google account |
+| Plan before editing | Plan mode (Shift+Tab) | Plan mode (Shift+Tab cycles modes, or `/plan`) |
+| Extending it | Skills, slash commands, hooks, MCP servers, subagents | Skills (`.agents/skills/`), plugins, rules, MCP servers, hooks |
+| Pricing (check current) | Claude subscription (Pro/Max) or API usage | Weekly free quota with a personal Google account; higher limits with Google AI Pro / Ultra |
 
 **A practical split:**
 
 - Use one as your **main builder** (the course examples use Claude Code).
 - Use the other as a **second opinion**: *"Review this diff for bugs and security issues"* or *"Here's the error and the file. What's wrong?"*. A different model often spots what the first missed.
-- Keep both reading the **same instructions**: write rules once in `AGENTS.md` and have `CLAUDE.md` and `GEMINI.md` import it. SlotSnap does exactly this (see [`sample-app/AGENTS.md`](../sample-app/AGENTS.md)).
+- Keep both reading the **same instructions**: write rules once in `AGENTS.md` and have `CLAUDE.md` import it (`@AGENTS.md`). Antigravity reads `AGENTS.md` directly, so it needs no extra file. SlotSnap does exactly this (see [`sample-app/AGENTS.md`](../sample-app/AGENTS.md)).
 
 ## The front end: what users see
 
@@ -100,7 +102,7 @@ If you just want a recommendation:
 
 ```text
 Idea test:   Base44 / Lovable prototype, or a landing page + waitlist
-Build:       Claude Code (main) + Gemini CLI (second opinion), inside VS Code
+Build:       Claude Code (main) + Antigravity CLI (second opinion), inside VS Code
 Front end:   Vite + React + TypeScript + Tailwind CSS
 Data:        Supabase (route A) or Firebase (route B), chosen from your requirements
 Hosting:     Vercel

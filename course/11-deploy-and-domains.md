@@ -2,9 +2,9 @@
 
 > **Goal:** put your app on the internet, on your own domain, with automatic deploys every time you push to GitHub, without breaking your email.
 
-> **From the field:** we've bought domains through **Squarespace**, **Cloudflare** *and* **Vercel**, and hosted Mindset Method on **Vercel**. Every registrar works; what bites you is **DNS**: records pointing at the wrong place, a proxy setting, or moving nameservers and silently breaking email.
->
-> 📝 **Author's story:** *(add your domain story: why you used each registrar, and the DNS problem that cost you the most time.)*
+> **From the author:** I ended up with domains at three registrars (Squarespace, Cloudflare and Vercel) simply because I didn't know any better. If I started again, I'd use Cloudflare.
+
+Every registrar works. What bites people is **DNS**: records pointing at the wrong place, a proxy setting, or moving nameservers and silently breaking email.
 
 ## The pieces
 

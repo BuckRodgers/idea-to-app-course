@@ -4,9 +4,7 @@
 > **Time:** about 30 minutes. **You'll need:** a free account at [supabase.com](https://supabase.com).
 > **Other routes:** [B: Firebase](./10b-route-firebase.md) · [C: Local only](./10c-route-local-only.md) · [Back to the decision](./10-pick-your-data-path.md)
 
-> **From the field:** the booking tool runs on Supabase. The biggest lessons: **turn on Row Level Security for every table from day one**, keep the **secret key** off the front end, and remember to add your real domain to the **auth redirect URLs** before launch (login links pointing at `localhost` are a classic launch-day bug).
->
-> 📝 **Author's story:** *(add a specific Supabase moment from the booking tool: an RLS surprise, a paused project, an auth redirect issue.)*
+Three things to get right from day one: **turn on Row Level Security for every table**, keep the **secret key** off the front end, and add your real domain to the **auth redirect URLs** before launch (login links pointing at `localhost` are a classic launch-day bug).
 
 ## Key ideas first
 

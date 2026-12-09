@@ -13,7 +13,7 @@ You need both. An AI with great skills and a human who can't review its work sti
 
 ### Layer 1: Instruction files (always loaded)
 
-`CLAUDE.md`, `GEMINI.md` and `AGENTS.md` (see [Module 5](./05-working-with-ai.md)) hold the rules that apply to *every* task. Keep them short; long files get skimmed.
+`CLAUDE.md` and `AGENTS.md` (see [Module 5](./05-working-with-ai.md)) hold the rules that apply to *every* task. Keep them short; long files get skimmed.
 
 ### Layer 2: Skills (loaded when relevant)
 
@@ -24,7 +24,21 @@ In **Claude Code**, skills live in:
 - `.claude/skills/<skill-name>/SKILL.md` in your project (shared with anyone who clones it)
 - `~/.claude/skills/<skill-name>/SKILL.md` for your personal skills across all projects
 
-Skills follow an open format ([agentskills.io](https://agentskills.io)) that other tools are adopting too. Check your tool's docs (for example `gemini --help`). Gemini CLI also supports **custom commands** (`.gemini/commands/*.toml`) and **extensions** for reusable workflows.
+In **Antigravity CLI** (`agy`), skills live in:
+
+- `.agents/skills/<skill-name>/SKILL.md` in your project
+- `~/.gemini/config/skills/` for personal skills (shared by the Antigravity app and CLI)
+- `/skills` lists what it found; each skill also becomes a slash command
+
+Both tools use the same open `SKILL.md` format ([agentskills.io](https://agentskills.io)), so **one copy can serve both**. Keep skills in `.claude/skills/` and tell Antigravity where they are with a tiny `.agents/skills.json`:
+
+```json
+{
+  "entries": [{ "path": ".claude/skills" }]
+}
+```
+
+SlotSnap does exactly this. Running `agy` in `sample-app/` lists `add-booking-field` as a workspace skill, with no duplicate file to keep in sync.
 
 #### A real example from SlotSnap
 
@@ -62,6 +76,18 @@ Full file: [`sample-app/.claude/skills/add-booking-field/SKILL.md`](../sample-ap
 | Point to real files and commands | Describe the project in general terms |
 | Keep one skill per job | Make one giant "everything" skill |
 
+#### Seven habits of great skills
+
+These follow Daniel Moka's guide *Master Skills for Your AI Agents* ([craftbettersoftware.com](https://craftbettersoftware.com)), which is worth reading in full:
+
+1. **Keep `SKILL.md` short; put detail in other files.** The agent loads extra files only when a step needs them, so unread files cost nothing. Link every file directly from `SKILL.md` (one level deep) and give files clear names (`errors.md`, not `doc2.md`).
+2. **Script the mechanics.** Models don't do the same thing twice. Keep *judgement* in `SKILL.md` ("is it safe to release now?") and move fixed steps (bump version, build, tag) into a script in `scripts/` that prints just the result.
+3. **The description is the trigger.** The agent reads every skill's description to decide when to use it. Say what it does *and when*, in the words you actually type ("ship it", "release"), and say when *not* to use it. "Helps with deployments" never triggers.
+4. **Learn from failures with `GOTCHAS.md`.** Each time the agent gets something wrong inside the skill, add one line ("Prices are in cents. Never use floats.") and tell `SKILL.md` to read it first. Only add lines for real failures.
+5. **Cut no-op lines.** "Write clean code" changes nothing; the model already tries. Delete a line, rerun the task, and if the behaviour doesn't change, leave it deleted. Keep what the model can't know: commands, paths, limits and past failures.
+6. **One brain for all your agents.** Keep personal skills in one folder (ideally a git repo) and link it into each tool. Each skill lives in exactly one place. On Windows, in our testing (Antigravity CLI 1.5.25), Claude Code follows folder junctions but Antigravity doesn't, and it also ignored extra paths in `~/.gemini/config/skills.json` apart from `~/.agents/skills`. So keep the real folders in `~/.agents/skills` and junction them into `~/.claude/skills`. Check with `/skills` in each tool.
+7. **One example beats ten rules.** Put one finished, real example in `examples/` (a real bug report, a real release note). The agent copies its shape and level of detail.
+
 #### When to create a skill
 
 Create one when you notice **you've explained the same procedure twice**, or the AI got a multi-step job wrong because it missed a step. Good candidates:
@@ -73,6 +99,51 @@ Create one when you notice **you've explained the same procedure twice**, or the
 - Your brand voice for marketing copy
 
 You can ask the AI to write the first draft: *"We just added a field and missed the Firestore rules. Write a skill so this never happens again."* Then edit it yourself.
+
+### Skills worth installing
+
+You don't have to write every skill yourself. Start with a few good ones, then tune them.
+
+#### Where my skills come from
+
+> **From the author:** I fetch skills off the internet. If a skill catches my eye as good programming principles, something I think will keep my code well maintained and help the AI develop in a good manner, I use it.
+
+Keep a note of where each skill came from (a link in a comment or the skill's `metadata`), so you can credit the author and check for updates. It's easy to forget: when we went looking for the origin of four skills used every day for this course, the answer turned out to be the author's own project, not the internet (see below).
+
+#### From project skills to personal skills
+
+Project skills grow as you build: the booking tool's repo has skills for research methodology, validation and QA, payments, and a "failure archaeology" log of past traps. Much of that know-how isn't specific to booking. So the author asked Antigravity to **distil the project-agnostic parts into personal skills**, shared by Claude Code and Antigravity from one folder (`~/.agents/skills`). The result is four skills, published in this repo's [`skills/`](../skills/README.md) folder:
+
+| Skill | What it does |
+|-------|--------------|
+| **change-control-discipline** | Classifies each change by risk (docs → UI → data model → auth/RLS → money) and applies the matching gate. Keeps production deploys, live migrations and payment changes as human-only steps. |
+| **evidence-based-qa** | Before the AI says "done": what proof does *this* claim need? Passing unit tests don't prove a layout, a security rule or a deploy ("merged ≠ deployed"). |
+| **research-methodology** | For fuzzy bugs: check history first, write a prediction that could be proven wrong, run the cheapest test, and stop after two experiments that teach nothing. |
+| **skill-hygiene** | Keeps skills and `AGENTS.md` accurate: one copy for both tools, commands instead of hard-coded numbers, updated in the same PR as the code. |
+
+Try it on your own project: *"Read the skills in `.claude/skills/`. Extract the rules that would apply to any project into personal skills in `~/.agents/skills/`, one job per skill, with no project names, paths or numbers. Show me each one before saving."*
+
+One I use is [**be-ambitious**](https://github.com/robonuggets/be-ambitious) by RoboNuggets (MIT), based on Felix Rieseberg's essay on aiming models higher. Use it when a task deserves more than the literal request: "fix this crash" becomes "keep login crash-free, with a test that proves it".
+
+#### Great skill libraries
+
+| Library | Why look | Good first picks |
+|---------|----------|------------------|
+| [anthropics/skills](https://github.com/anthropics/skills) | Anthropic's official examples and the reference format | `skill-creator`, `frontend-design`, `webapp-testing`, `pdf` / `docx` / `xlsx` |
+| [obra/superpowers](https://github.com/obra/superpowers) | A complete workflow: brainstorm → plan → TDD → review | `brainstorming`, `writing-plans`, `systematic-debugging`, `verification-before-completion` |
+| [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) | Production-grade engineering skills, many matching this course's topics | `idea-refine`, `shipping-and-launch`, `security-and-hardening`, `ci-cd-and-automation` |
+| [affaan-m/ECC](https://github.com/affaan-m/ECC) | Big bundle: agents, skills, rules, hooks, security scanning | Code review, TDD workflow, security review (install selectively) |
+| [supabase/agent-skills](https://github.com/supabase/agent-skills) | Official, for route A | `supabase-postgres-best-practices` |
+| [firebase/agent-skills](https://github.com/firebase/agent-skills) | Official, for route B | `firebase-firestore`, `firestore-rules-creation`, `firebase-security-rules-auditor` |
+| [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) | Official, from your host | `react-best-practices`, `web-design-guidelines`, `deploy-to-vercel` |
+| [dmoka/skills](https://github.com/dmoka/skills) | Daniel Moka's testing and agent-safety skills, used in [Module 12](./12-bugs-and-logging.md) (no license stated, so link rather than copy) | `mutation-testing`, `property-testing`, `write-great-skill`, `agent-safety-audit`, `pr-triage` |
+| [VoltAgent/awesome-agent-skills](https://github.com/VoltAgent/awesome-agent-skills) | A curated directory of 1000+ skills | Browse when you need something specific |
+
+Also browse [Collective Brain's skills catalogue](https://collectivebrain.de/en/skills/): 128 free, vetted skills in 8 categories (development, design and UX, marketing, office and more), each linked to its original author. Check each skill's own license before you copy it into a repo.
+
+**Should you collect lots of skills?** No. Every installed skill's description sits in the AI's context in every session, and overlapping skills fight over the same tasks. Install a skill when you have the problem it solves, use it for a couple of weeks, and remove it if it isn't pulling its weight.
+
+⚠️ **A skill is code you let your AI follow.** Read every `SKILL.md` (and any scripts in its folder) before installing it, just as you would a package. Prefer official and well-known sources. Install a few skills you'll actually use, not hundreds: every skill's description costs context in every session.
 
 ### Layer 3: Tools (MCP servers)
 
@@ -104,7 +175,7 @@ Most frustration with AI comes from not being able to say precisely what you wan
 
 ### 2. Make the AI teach, not just do
 
-Add this to your personal `~/.claude/CLAUDE.md` or `~/.gemini/GEMINI.md` while learning:
+Add this to your personal `~/.claude/CLAUDE.md` or `~/.gemini/AGENTS.md` while learning:
 
 ```markdown
 I'm learning. After each change, explain in 3 bullet points what you

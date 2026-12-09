@@ -17,9 +17,7 @@ A good niche is:
 | **Able to pay** | It's a business expense or an emotional priority for them |
 | **Something you get** | You understand their language, or can learn it quickly |
 
-> **From the field:** Mindset Method and the booking tool both started from a world we already knew. Knowing the audience's language (the words they use for their problems) made the landing page copy, the feature list and the sales conversations far easier than starting cold.
->
-> 📝 **Author's story:** *(add how you found the niche for each app and one thing a user said that changed your thinking.)*
+> **From the author:** both apps came from worlds I live in: years of injuries and rehab for Mindset Method, and a seat on a tennis club board for the booking tool. I'm in continuous talks with sporting federations and tennis club boards. Their feedback refines my niche and keeps me on the right path.
 
 ## Step 1: Find candidate niches
 

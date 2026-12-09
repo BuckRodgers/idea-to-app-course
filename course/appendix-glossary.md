@@ -6,7 +6,7 @@ Plain-English definitions of terms used in this course. For UI parts with pictur
 
 | Term | Meaning |
 |------|---------|
-| **AI coding agent** | An AI that can read and edit files and run commands in your project (Claude Code, Gemini CLI) |
+| **AI coding agent** | An AI that can read and edit files and run commands in your project (Claude Code, Antigravity CLI) |
 | **CLI** | Command-line interface: a program you use by typing in a terminal |
 | **Terminal / shell** | The text window where you type commands (PowerShell, Terminal, bash, zsh) |
 | **IDE / editor** | The program for editing code (VS Code) |
@@ -27,7 +27,7 @@ Plain-English definitions of terms used in this course. For UI parts with pictur
 | **Type-check** | TypeScript verifying that values are used correctly |
 | **MCP** | Model Context Protocol: a standard way to give AI tools extra capabilities |
 | **Skill** | A `SKILL.md` checklist/procedure an AI loads when relevant |
-| **Instruction file** | `CLAUDE.md` / `GEMINI.md` / `AGENTS.md`: project rules the AI reads automatically |
+| **Instruction file** | `CLAUDE.md` / `AGENTS.md` / `GEMINI.md`: project rules the AI reads automatically |
 | **Context window** | How much text an AI can consider at once |
 | **Plan mode** | A mode where the AI proposes changes but can't edit until you approve |
 

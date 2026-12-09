@@ -64,18 +64,22 @@ Commit prefixes: `feat:` `fix:` `refactor:` `docs:` `test:` `chore:` `perf:` `ci
 | Clear context | `/clear` |
 | Stop the current action | Esc |
 
-## Gemini CLI
+## Antigravity CLI (`agy`, replaces Gemini CLI)
 
 | Task | How |
 |------|-----|
-| Install | `npm install -g @google/gemini-cli` |
-| Start | `gemini` in your project folder |
-| Project rules | `GEMINI.md` (supports `@file.md` imports) |
-| Personal rules | `~/.gemini/GEMINI.md` |
-| Reference a file | `@path/to/file` |
-| Run a shell command | `!npm test` |
-| Help | `/help` |
-| Custom commands | `.gemini/commands/*.toml` |
+| Install (macOS/Linux) | `curl -fsSL https://antigravity.google/cli/install.sh \| bash` |
+| Install (Windows) | `irm https://antigravity.google/cli/install.ps1 \| iex` |
+| Start | `agy` in your project folder |
+| One-off prompt | `agy -p "explain src/data/index.ts"` |
+| Project rules | `AGENTS.md` (or `GEMINI.md`), `.agents/rules/*.md` |
+| Personal rules | `~/.gemini/AGENTS.md` |
+| Skills | `.agents/skills/<name>/SKILL.md`, or point `.agents/skills.json` at `.claude/skills` |
+| List skills | `/skills` |
+| Modes | Shift+Tab cycles default → accept-edits → auto → plan; or `agy --mode=plan` |
+| Plan first | `/plan <task>` |
+| Usage / quota | `/usage` or `agy usage` |
+| Migrate from Gemini CLI | `agy plugin import gemini` |
 
 ## Tailwind
 

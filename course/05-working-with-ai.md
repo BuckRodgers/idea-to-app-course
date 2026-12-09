@@ -1,6 +1,6 @@
 # 5. Working with AI well
 
-> **Goal:** get consistently good results from Claude Code and Gemini CLI by giving them context, working in small steps, and reviewing everything.
+> **Goal:** get consistently good results from Claude Code and Antigravity CLI by giving them context, working in small steps, and reviewing everything.
 
 The difference between people who build great apps with AI and people who end up with a tangled mess is rarely the model. It's the **process**.
 
@@ -23,7 +23,7 @@ AI agents start each session knowing nothing about your project. Instruction fil
 | Tool | File | Notes |
 |------|------|-------|
 | Claude Code | `CLAUDE.md` in the project root (plus `~/.claude/CLAUDE.md` for personal rules) | Supports `@path/to/file.md` imports |
-| Gemini CLI | `GEMINI.md` in the project root (plus `~/.gemini/GEMINI.md`) | Supports `@file.md` imports |
+| Antigravity CLI | `AGENTS.md` or `GEMINI.md` in the folder you start in and its parents, plus `.agents/rules/*.md` (personal: `~/.gemini/AGENTS.md`) | Reads `AGENTS.md` natively, so shared rules need no extra file |
 | Many tools | `AGENTS.md` | A shared convention; SlotSnap keeps its rules here |
 
 SlotSnap writes the rules once in `AGENTS.md` and imports them:
@@ -51,7 +51,7 @@ SlotSnap writes the rules once in `AGENTS.md` and imports them:
 For anything touching more than one file, ask for a plan first.
 
 - **Claude Code:** press **Shift+Tab** to enter *plan mode*. It reads and proposes but can't edit until you approve.
-- **Gemini CLI:** say *"Don't edit anything yet. List the files you'd change and what you'd do in each."*
+- **Antigravity CLI:** press Shift+Tab until it shows **plan** mode (or type `/plan …`), or say *"Don't edit anything yet. List the files you'd change and what you'd do in each."*
 
 A good plan names the files, describes the change in each, lists risks, and says how it will be tested. If the plan touches 12 files for a "small" change, stop and ask why.
 
@@ -97,9 +97,9 @@ git add -A && git commit -m "feat: clear field errors on edit"
 
 Big-bang prompts ("build the whole app") produce code you don't understand, can't review and can't fix.
 
-> **From the field:** the sessions that went smoothly were the ones broken into small, testable steps with a commit after each. The ones that went sideways were the "while you're in there, also…" requests. When a change balloons, `git restore .` and ask again, smaller.
->
-> 📝 **Author's story:** *(add a time an AI change in the booking tool or Mindset Method went wrong, and how you recovered.)*
+> **From the author:** in the early days AI went wrong quite often. I felt like I needed to be the developer and help it along, finding where the bugs were and what they were. Now AI mostly has a handle on that. What I still do is go back from time to time and ask about **refactoring and security**, particularly after adding a few new features. ([Module 13](./13-principles.md) explains why refactoring matters.)
+
+A habit that keeps sessions calm: small, testable steps with a commit after each. When a request balloons ("while you're in there, also…"), `git restore .` and ask again, smaller.
 
 ## 5. Review everything (you are the senior engineer)
 
@@ -129,6 +129,23 @@ Ask the *other* AI for a review: *"Here's a diff. Review it for bugs, security i
 - **Fresh sessions for fresh tasks.** Long conversations get slower, pricier and more confused.
 - **Point at files** ("look at `src/data/index.ts`") instead of "look at everything".
 - **Cheaper models for simple jobs** (renames, copy changes), the best model for planning and tricky bugs.
+
+## 12 habits for getting more from Claude (the app)
+
+The terminal tools are for building. The Claude app (desktop, web and mobile) is where much of the planning, writing and research happens. Habits that pay off:
+
+1. **Use the desktop app** rather than a browser tab: it can work with your files and other apps.
+2. **Check your privacy settings, turn on memory, then let Claude interview you for 15 minutes** about how you work. Settings → Privacy controls whether your chats can be used to train models.
+3. **Pick the model for the job:** Sonnet for everyday work, Opus when the job needs deeper thinking, Haiku for quick errands.
+4. **Web search for a quick answer, Research for a full report** with its sources.
+5. **Put your business in a Project:** who you are, who you serve, how you write. You stop re-explaining yourself in every chat.
+6. **Turn anything you do often into a skill** ([Module 6](./06-ai-skills.md)), so it's done the same way every time.
+7. **One skill per task**, then chain them into a workflow (research → outline → draft → edit).
+8. **Connect the tools you already use** (email, calendar, Drive) so Claude works from your real, live information.
+9. **No connector? Use Claude in Chrome.** It uses websites the way you would: clicks, types, reads the page.
+10. **Ask for the finished thing:** the dashboard, the slide deck, the spreadsheet. Not a paragraph about how to make one.
+11. **Hitting your usage limit? Start a new chat for each task.** Long threads re-read everything and burn through your allowance.
+12. **Start with the job you hate most.** That's where you'll feel the time saved first.
 
 ## 🧪 Exercise
 
