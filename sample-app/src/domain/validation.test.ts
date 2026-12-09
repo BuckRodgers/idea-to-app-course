@@ -41,4 +41,18 @@ describe('validateBooking', () => {
   it('rejects notes that are too long', () => {
     expect(validateBooking({ ...VALID, notes: 'x'.repeat(501) }, NOW).notes).toBeDefined()
   })
+
+  // Boundaries: the exact limits are where off-by-one bugs hide. Planting
+  // `>` -> `>=` mutants showed the suite above missed all of these.
+  it.each([
+    ['name', 'shortest allowed name', { name: 'Al' }],
+    ['name', 'longest allowed name', { name: 'a'.repeat(80) }],
+    ['notes', 'longest allowed notes', { notes: 'x'.repeat(500) }],
+  ] as const)('accepts the %s at its limit (%s)', (field, _label, overrides) => {
+    expect(validateBooking({ ...VALID, ...overrides }, NOW)[field]).toBeUndefined()
+  })
+
+  it('rejects a name one character over the limit', () => {
+    expect(validateBooking({ ...VALID, name: 'a'.repeat(81) }, NOW).name).toBeDefined()
+  })
 })

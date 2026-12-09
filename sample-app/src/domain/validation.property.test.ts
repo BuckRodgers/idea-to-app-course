@@ -29,6 +29,8 @@ describe('validateBooking properties', () => {
       fc.property(lettersOfLength(LIMITS.nameMin, LIMITS.nameMax), (name) => {
         expect(validateBooking(valid({ name: `  ${name}  ` }), NOW).name).toBeUndefined()
       }),
+      // Random lengths rarely hit the exact limits, so always try them.
+      { examples: [['a'.repeat(LIMITS.nameMin)], ['a'.repeat(LIMITS.nameMax)]] },
     )
   })
 
@@ -43,7 +45,7 @@ describe('validateBooking properties', () => {
 
   it('rejects every time that is not one of the offered slots', () => {
     fc.assert(
-      fc.property(fc.string().filter((t) => !(TIME_SLOTS as readonly string[]).includes(t)), (time) => {
+      fc.property(fc.string().map((t) => ((TIME_SLOTS as readonly string[]).includes(t) ? `${t}!` : t)), (time) => {
         expect(validateBooking(valid({ time }), NOW).time).toBeDefined()
       }),
     )
@@ -59,6 +61,17 @@ describe('validateBooking properties', () => {
         else expect(error).toBeUndefined()
       }),
       { examples: [[-1], [0], [1]] },
+    )
+  })
+
+  it('accepts notes up to the limit and rejects anything longer', () => {
+    fc.assert(
+      fc.property(fc.integer({ min: 0, max: LIMITS.notesMax * 2 }), (length) => {
+        const error = validateBooking(valid({ notes: 'x'.repeat(length) }), NOW).notes
+        if (length <= LIMITS.notesMax) expect(error).toBeUndefined()
+        else expect(error).toBeDefined()
+      }),
+      { examples: [[LIMITS.notesMax], [LIMITS.notesMax + 1]] },
     )
   })
 

@@ -108,7 +108,20 @@ You don't have to write every skill yourself. Start with a few good ones, then t
 
 > **From the author:** I fetch skills off the internet. If a skill catches my eye as good programming principles, something I think will keep my code well maintained and help the AI develop in a good manner, I use it.
 
-Keep a note of where each skill came from (a link in a comment or the skill's `metadata`), so you can credit the author and check for updates.
+Keep a note of where each skill came from (a link in a comment or the skill's `metadata`), so you can credit the author and check for updates. It's easy to forget: when we went looking for the origin of four skills used every day for this course, the answer turned out to be the author's own project, not the internet (see below).
+
+#### From project skills to personal skills
+
+Project skills grow as you build: the booking tool's repo has skills for research methodology, validation and QA, payments, and a "failure archaeology" log of past traps. Much of that know-how isn't specific to booking. So the author asked Antigravity to **distil the project-agnostic parts into personal skills**, shared by Claude Code and Antigravity from one folder (`~/.agents/skills`). The result is four skills, published in this repo's [`skills/`](../skills/README.md) folder:
+
+| Skill | What it does |
+|-------|--------------|
+| **change-control-discipline** | Classifies each change by risk (docs → UI → data model → auth/RLS → money) and applies the matching gate. Keeps production deploys, live migrations and payment changes as human-only steps. |
+| **evidence-based-qa** | Before the AI says "done": what proof does *this* claim need? Passing unit tests don't prove a layout, a security rule or a deploy ("merged ≠ deployed"). |
+| **research-methodology** | For fuzzy bugs: check history first, write a prediction that could be proven wrong, run the cheapest test, and stop after two experiments that teach nothing. |
+| **skill-hygiene** | Keeps skills and `AGENTS.md` accurate: one copy for both tools, commands instead of hard-coded numbers, updated in the same PR as the code. |
+
+Try it on your own project: *"Read the skills in `.claude/skills/`. Extract the rules that would apply to any project into personal skills in `~/.agents/skills/`, one job per skill, with no project names, paths or numbers. Show me each one before saving."*
 
 One I use is [**be-ambitious**](https://github.com/robonuggets/be-ambitious) by RoboNuggets (MIT), based on Felix Rieseberg's essay on aiming models higher. Use it when a task deserves more than the literal request: "fix this crash" becomes "keep login crash-free, with a test that proves it".
 
@@ -123,7 +136,7 @@ One I use is [**be-ambitious**](https://github.com/robonuggets/be-ambitious) by 
 | [supabase/agent-skills](https://github.com/supabase/agent-skills) | Official, for route A | `supabase-postgres-best-practices` |
 | [firebase/agent-skills](https://github.com/firebase/agent-skills) | Official, for route B | `firebase-firestore`, `firestore-rules-creation`, `firebase-security-rules-auditor` |
 | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) | Official, from your host | `react-best-practices`, `web-design-guidelines`, `deploy-to-vercel` |
-| [dmoka/skills](https://github.com/dmoka/skills) | Daniel Moka's testing and agent-safety skills (no license stated, so link rather than copy) | `mutation-testing`, `property-testing`, `write-great-skill`, `agent-safety-audit`, `pr-triage` |
+| [dmoka/skills](https://github.com/dmoka/skills) | Daniel Moka's testing and agent-safety skills, used in [Module 12](./12-bugs-and-logging.md) (no license stated, so link rather than copy) | `mutation-testing`, `property-testing`, `write-great-skill`, `agent-safety-audit`, `pr-triage` |
 | [VoltAgent/awesome-agent-skills](https://github.com/VoltAgent/awesome-agent-skills) | A curated directory of 1000+ skills | Browse when you need something specific |
 
 Also browse [Collective Brain's skills catalogue](https://collectivebrain.de/en/skills/): 128 free, vetted skills in 8 categories (development, design and UX, marketing, office and more), each linked to its original author. Check each skill's own license before you copy it into a repo.

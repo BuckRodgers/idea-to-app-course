@@ -26,7 +26,7 @@ git clone https://github.com/BuckRodgers/idea-to-app-course.git
 cd idea-to-app-course/sample-app
 npm install
 npm run dev          # open the printed URL, usually http://localhost:5173
-npm test             # 35 tests
+npm test             # 40 tests
 ```
 
 **SlotSnap** is a booking page for coaches: Vite + React + TypeScript + Tailwind CSS v4, with one data layer and three interchangeable backends (localStorage, Supabase, Firebase Firestore). It runs in local mode out of the box.
@@ -64,6 +64,7 @@ To publish it on Vercel: import this repo, set **Build command** `npm run docs:b
 course/            the course: one Markdown file per module, plus images/
 course/.vitepress/ website config
 sample-app/        SlotSnap, the follow-along project
+skills/            the author's personal agent skills (Claude Code + Antigravity)
 .github/           CI workflow and Dependabot
 ```
 
@@ -73,7 +74,7 @@ Spotted something out of date? Tools change fast. Issues and pull requests are w
 
 ## License
 
-- **Code** (`sample-app/`, `.github/`, and code snippets in the course): [MIT](LICENSE). Use it in your own apps, commercial or not.
+- **Code** (`sample-app/`, `skills/`, `.github/`, and code snippets in the course): [MIT](LICENSE). Use it in your own apps, commercial or not.
 - **Course text and images** (`course/`): [CC BY-NC-SA 4.0](course/LICENSE.md). Share and adapt with credit, not for sale, and under the same license.
 
 Commercial use of the course material: open an issue to ask.
