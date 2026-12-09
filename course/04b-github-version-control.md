@@ -189,4 +189,4 @@ You don't need any of this for a solo app. Start with "the AI opens PRs, I merge
 3. Add a branch ruleset to `main` requiring PRs and passing checks.
 4. Make your next change through a branch and PR, even if it's one line.
 
-**Next:** [Module 5: Working with AI well →](./05-working-with-ai.md)
+**Next:** [Module 4c: npm, scripts and versions →](./04c-npm-and-versions.md)

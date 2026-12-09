@@ -64,6 +64,7 @@ export default defineConfig({
           { text: '3. Choosing tools', link: '/03-choosing-tools' },
           { text: '4. Workstation', link: '/04-workstation' },
           { text: '4b. Version control (GitHub)', link: '/04b-github-version-control' },
+          { text: '4c. npm, scripts & versions', link: '/04c-npm-and-versions' },
           { text: '5. Working with AI', link: '/05-working-with-ai' },
           { text: '6. AI skills', link: '/06-ai-skills' },
         ],

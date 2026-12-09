@@ -91,6 +91,8 @@ A terminal is a text window where you type commands. You only need about ten.
 | **↑ arrow** | Bring back the previous command | saves typing |
 | **Tab** | Auto-complete file and folder names | type `cd sam` then Tab |
 
+What npm, `npm run build` and `npx` actually do comes in [Module 4c](./04c-npm-and-versions.md).
+
 What passing tests look like in a terminal:
 
 ![Real output of npm test in the SlotSnap project, 27 tests passing](./images/terminal-npm-test-pass.png)

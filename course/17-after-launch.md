@@ -74,7 +74,7 @@ When we added `npm audit` to CI, it failed: `firebase` pulled in an old `@grpc/g
 
 ### Keep dependencies fresh, safely
 
-[`.github/dependabot.yml`](../.github/dependabot.yml) opens **one grouped PR per week** with minor and patch updates. CI tests it; you merge when green. Major versions come as separate PRs. Read their changelog, or ask your AI to: *"Summarise the breaking changes between Vite 7 and 8 that affect this project."*
+[`.github/dependabot.yml`](../.github/dependabot.yml) opens **one grouped PR per week** with minor and patch updates. CI tests it; you merge when green. Major versions come as separate PRs. Read their changelog, or ask your AI to: *"Summarise the breaking changes between Vite 7 and 8 that affect this project."* [Module 4c](./04c-npm-and-versions.md#updating-dependencies-when) has the full "when and how" for updates.
 
 ## CD: Vercel deploys, CI guards
 
