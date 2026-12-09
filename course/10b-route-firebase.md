@@ -4,9 +4,9 @@
 > **Time:** about 30 minutes. **You'll need:** a Google account and [console.firebase.google.com](https://console.firebase.google.com).
 > **Other routes:** [A: Supabase](./10a-route-supabase.md) · [C: Local only](./10c-route-local-only.md) · [Back to the decision](./10-pick-your-data-path.md)
 
-> **From the field:** our Firestore work taught us that **security rules are the whole game**: the web config is public, so the rules decide everything. Also, **every document read costs money** at scale, so "list everything then filter in the browser" gets expensive. And pick the database **location** carefully: it can't be changed later.
->
-> 📝 **Author's story:** *(add a Firestore lesson from your projects: a rules mistake, a surprise bill, a data-modelling change.)*
+> **From the author:** I find Firebase's project setup confusing. I ended up with one Firebase project that all my apps work with. And location matters: I had to move my database from the US to Europe for GDPR, and since then I pay a small fee.
+
+What to take from that: choose the database **location** before you create it (a Firestore database's location can't be changed afterwards), and give each separate product its own Firebase project, plus a dev project, so rules, billing and data don't get tangled. Also remember that **security rules are the whole game**, because the web config is public, and that **every document read costs money** at scale.
 
 ## Key ideas first
 

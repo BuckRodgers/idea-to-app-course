@@ -89,9 +89,7 @@ This is the heart of the module. Put it in your calendar.
 | Auth redirect URLs correct | Authorized domains correct; App Check considered | |
 | Sign-ups limited if only owners log in | Budget alerts on Blaze | |
 
-> **From the field:** across the booking tool (Supabase) and our Firestore work, the scary moments were never sophisticated attacks. They were configuration: a policy that was more open than intended, a key in the wrong place. A routine (this cadence table) catches those cheaply.
->
-> 📝 **Author's story:** *(add a security near-miss or check that caught something in your projects.)*
+> **From the author:** I've had many of these, as you will too. My rules: **don't paste keys into the AI chat, and don't keep keys in your code.** Put them in the right settings in Supabase, Firebase or the Google Cloud console, and get the AI to tell you where and how.
 
 ## 🧪 Exercise
 

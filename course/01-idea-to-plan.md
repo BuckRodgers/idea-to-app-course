@@ -34,9 +34,9 @@ Use the **must / should / could / won't** method (often called *MoSCoW*):
 
 Rule of thumb: **if your MVP list has more than 5–7 items, it isn't minimal.** Every "must" you add is another week before a real person tries it.
 
-> **From the field:** with the booking tool, the first version people actually used was far smaller than the first plan. The features that felt essential on paper (and the ones people asked for in conversation) weren't always the ones they used. Ship small, then let usage tell you what's next.
->
-> 📝 **Author's story:** *(add a specific feature you planned for the booking tool or Mindset Method that turned out not to matter, or one users asked for that surprised you.)*
+> **From the author:** two features I expected to matter haven't, at least not yet. In Mindset Method I built "mastery": tracking how much training volume I'm doing, so I could see when I need a deload week or make predictions. In practice the software can work that out without me, and because I do many sports, it can't all be tracked anyway. Heart-rate variability (HRV) is probably the better metric to keep an eye on. In the booking tool I built an "umbrella" view across many clubs: stats and predictions to see which clubs need help and which are doing well, so others can learn how they do it. So far it hasn't been an interesting feature for users.
+
+The lesson for your plan: build the core loop first, and treat everything else as an experiment that real usage has to justify.
 
 ## Step 3: Map the user journey
 

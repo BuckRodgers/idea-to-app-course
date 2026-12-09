@@ -64,7 +64,6 @@ To publish it on Vercel: import this repo, set **Build command** `npm run docs:b
 course/            the course: one Markdown file per module, plus images/
 course/.vitepress/ website config
 sample-app/        SlotSnap, the follow-along project
-skills/            the author's everyday agent skills (Claude Code + Antigravity)
 .github/           CI workflow and Dependabot
 ```
 
@@ -74,7 +73,7 @@ Spotted something out of date? Tools change fast. Issues and pull requests are w
 
 ## License
 
-- **Code** (`sample-app/`, `skills/`, `.github/`, and code snippets in the course): [MIT](LICENSE). Use it in your own apps, commercial or not.
+- **Code** (`sample-app/`, `.github/`, and code snippets in the course): [MIT](LICENSE). Use it in your own apps, commercial or not.
 - **Course text and images** (`course/`): [CC BY-NC-SA 4.0](course/LICENSE.md). Share and adapt with credit, not for sale, and under the same license.
 
 Commercial use of the course material: open an issue to ask.

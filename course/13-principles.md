@@ -89,9 +89,9 @@ Three implementations (local, Supabase, Firebase) all fulfil it. Benefits you've
 
 Result: `App.tsx` went from 188 lines doing everything to 23 lines that only choose a page.
 
-> **From the field:** the apps stayed pleasant to work on when refactors were small and regular, and became painful when "we'll clean it up later" piled up. AI makes it tempting to keep adding features at speed; schedule the tidy-up or it never happens.
+> **From the author:** refactoring is something you don't see. It's ordering the code so parts can be reused or switched out. Say your chat system is kept separate from the rest of your code: when a better chat system comes along, the switch is easy and not many lines change. The more lines of code that change, the more likely something breaks, and refactoring with clean-code principles reduces that risk.
 >
-> 📝 **Author's story:** *(add a refactor you did, or should have done earlier, on Mindset Method or the booking tool.)*
+> It can also be painful. A refactor can take a couple of weeks or more, depending on how big the project is and how far down the rabbit hole it goes. It feels like you're accomplishing nothing while features pile up. On cheaper AI memberships I'd use up my tokens halfway through the day and have to wait a day or two to continue, and when the context gets too big, the AI has difficulty remembering everything. So I write **refactoring plans and do them in phases**.
 
 ## UI/UX principles
 

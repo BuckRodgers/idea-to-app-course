@@ -97,9 +97,9 @@ git add -A && git commit -m "feat: clear field errors on edit"
 
 Big-bang prompts ("build the whole app") produce code you don't understand, can't review and can't fix.
 
-> **From the field:** the sessions that went smoothly were the ones broken into small, testable steps with a commit after each. The ones that went sideways were the "while you're in there, also…" requests. When a change balloons, `git restore .` and ask again, smaller.
->
-> 📝 **Author's story:** *(add a time an AI change in the booking tool or Mindset Method went wrong, and how you recovered.)*
+> **From the author:** in the early days AI went wrong quite often. I felt like I needed to be the developer and help it along, finding where the bugs were and what they were. Now AI mostly has a handle on that. What I still do is go back from time to time and ask about **refactoring and security**, particularly after adding a few new features. ([Module 13](./13-principles.md) explains why refactoring matters.)
+
+A habit that keeps sessions calm: small, testable steps with a commit after each. When a request balloons ("while you're in there, also…"), `git restore .` and ask again, smaller.
 
 ## 5. Review everything (you are the senior engineer)
 

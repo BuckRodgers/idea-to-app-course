@@ -92,20 +92,13 @@ You can ask the AI to write the first draft: *"We just added a field and missed 
 
 You don't have to write every skill yourself. Start with a few good ones, then tune them.
 
-#### The skills we use every day
+#### Where my skills come from
 
-These four are in this repo's [`skills/`](../skills/README.md) folder, ready to copy:
+> **From the author:** I fetch skills off the internet. If a skill catches my eye as good programming principles, something I think will keep my code well maintained and help the AI develop in a good manner, I use it.
 
-| Skill | What it does |
-|-------|--------------|
-| **change-control-discipline** | Classifies each change by risk (docs → UI → data model → auth/RLS → money) and applies the matching gate. Keeps production deploys, live migrations and payment changes as human-only steps. |
-| **evidence-based-qa** | Before the AI says "done": what proof does *this* claim need? Passing unit tests don't prove a layout, a security rule or a deploy ("merged ≠ deployed"). |
-| **research-methodology** | For fuzzy bugs: check history first, write a prediction that could be proven wrong, run the cheapest test, and stop after two experiments that teach nothing. |
-| **skill-hygiene** | Keeps skills and `AGENTS.md` accurate: one copy for both tools, commands instead of hard-coded numbers, updated in the same PR as the code. |
+Keep a note of where each skill came from (a link in a comment or the skill's `metadata`), so you can credit the author and check for updates.
 
-We also use [**be-ambitious**](https://github.com/robonuggets/be-ambitious), a free skill based on Felix Rieseberg's essay on aiming models higher. Use it when a task deserves more than the literal request: "fix this crash" becomes "keep login crash-free, with a test that proves it".
-
-> 📝 **Author's story:** *(add a moment where one of these skills caught a mistake, e.g. evidence-based-qa stopping a "fixed" claim that only had unit tests.)*
+One I use is [**be-ambitious**](https://github.com/robonuggets/be-ambitious) by RoboNuggets (MIT), based on Felix Rieseberg's essay on aiming models higher. Use it when a task deserves more than the literal request: "fix this crash" becomes "keep login crash-free, with a test that proves it".
 
 #### Great skill libraries
 

@@ -48,9 +48,9 @@ When you flip a repo to public, **its entire history becomes public**: every com
 3. If the history is messy, consider publishing a **fresh repo** with a clean single commit instead.
 4. Add a `LICENSE` and a `README`.
 
-> **From the field:** this course's repo was public from its first commit, so we scanned for keys and personal details *before* the first push, and `.gitignore` covered `.env*` from day one. Our product repos stay private.
->
-> 📝 **Author's story:** *(add why the booking tool and Mindset Method repos are private, or anything you'd do differently with repo setup.)*
+> **From the author:** both of my product repos are private. I don't want people copying them, though AI can now copy an app's features anyway. What makes my product different from the rest is my IP.
+
+This course's repo is the opposite: public from its first commit. So we scanned for keys and personal details *before* the first push, and `.gitignore` covered `.env*` from day one.
 
 ## The workflow: GitHub flow
 

@@ -105,9 +105,9 @@ A whole sprint with **no new features**:
 - A file passed the size limit in `AGENTS.md`
 - A bug was caused by duplicated logic getting out of sync
 
-> **From the field:** the most productive stretches came from a predictable rhythm: a few feature sprints, then a deliberate clean-up. Skipping the clean-up felt faster at the time and cost more later, especially with AI writing code quickly.
->
-> 📝 **Author's story:** *(add how you planned work on Mindset Method or the booking tool, and what you'd change.)*
+> **From the author:** I started with a requirements list and ticked items off as I went. Now I write up a feature or idea, discuss it with the AI and get it to plan the work. When I'm happy with the plan, I let it run. While it's busy, I write down any ideas that come up and tell the AI about them when the time is right. Sometimes that means stopping it and getting it to make a new plan.
+
+That's lighter than the sprints above, and it works well when you're building alone. Use the amount of structure that keeps you shipping, and add more when customers or teammates depend on your schedule.
 
 ## Prioritising the backlog
 

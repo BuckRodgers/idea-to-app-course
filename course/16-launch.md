@@ -61,9 +61,9 @@ Measure (analytics, errors) → Talk (users, support emails) → Decide (backlog
 - **Ask why people leave.** A one-question cancellation survey is gold.
 - **Ship small improvements visibly.** A short changelog or update post tells users you're listening.
 
-> **From the field:** launching the booking tool and Mindset Method taught us that the first week's feedback rewrites the roadmap. Keep the first sprint after launch flexible.
->
-> 📝 **Author's story:** *(add your launch story: what you expected vs what happened, first paying customer, first painful bug.)*
+> **From the author:** my tennis club has been using the booking system for the past year, with some success.
+
+You don't need strangers for your first launch. A community you already belong to gives you honest feedback, patient users and a real place to learn.
 
 ## Where to go from here
 

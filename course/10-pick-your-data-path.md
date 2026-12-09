@@ -6,9 +6,9 @@
 
 Where your data lives is the hardest thing to change later. Switching databases after launch means migrating real customers' data, rewriting security rules and retesting everything. Ten minutes on requirements now saves weeks later.
 
-> **From the field:** we've built on all three. The booking tool uses **Supabase**, and we've also built with **Firebase Firestore**. Both are excellent. The pain came from *not writing requirements down first* and discovering a need (reporting, multi-user access, privacy rules) after the data structure was set.
->
-> 📝 **Author's story:** *(add which requirement surprised you on the booking tool or a Firestore project, and what it cost to change.)*
+> **From the author:** the booking tool uses **Supabase**, and I've also built on **Firebase**. So far no requirement has forced a painful change on either side. The one that did cost me was **where the data lives**: for GDPR I had to move my database from the US to Europe, and since then I've paid a small fee to Firebase.
+
+That's question 11 in the worksheet below. Answer it *before* you create your database.
 
 ## Step 1: Get your requirements in order
 

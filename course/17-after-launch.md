@@ -5,9 +5,7 @@
 
 Before launch, a broken build annoys only you. After launch, it interrupts someone booking a client, on their phone, between meetings. Nothing about building changes, except **how changes reach customers**.
 
-> **From the field:** Mindset Method deploys on Vercel, and the booking tool runs on Supabase. The two lessons that cost the most: database changes need more care than code changes, because a redeploy rolls back code but not data, and customers never read release notes, so changes they notice must explain themselves in the app.
->
-> 📝 **Author's story:** *(add a deploy that surprised a customer, and what you changed afterwards.)*
+> **From the author:** deploys can get problematic. I've had a few times when the app was deployed and simply didn't work. It's always a stressful moment, and finding out why can be a hairy experience. My advice: never deploy when your app is used most. Know when your quiet time is, test your deploys, and put up guardrails so you know it's working as well as you can tell.
 
 ## The pipeline
 

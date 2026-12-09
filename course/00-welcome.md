@@ -15,9 +15,13 @@ This course comes out of shipping two real products:
 - We have also worked with **Firebase Firestore**.
 - Domains were bought through **Squarespace**, **Cloudflare** *and* **Vercel**, so we've seen the good, the bad and the confusing of each.
 
-Every module has **"From the field"** boxes with the lessons those projects taught. Wherever you see one, it's something we learnt the hard way so you don't have to.
+Many modules have **"From the author"** boxes: real experience from building these apps, not hypothetical examples.
 
-> 📝 **Author's story:** *(add a short paragraph here about why you built the booking tool and Mindset Method, and the moment you realised you could build apps with AI.)*
+> **From the author:** I started with Mindset Method, and I built it first for me, then for people like me, and then for coaches. I've had many injuries, and I'd been given rehab programs many times. Normally it's a really bad piece of paper with some stick men, or some photos. I thought you could radically change that with video on your phone, and by creating programs with AI and RAG (letting the AI search an expert's own material). A coach or biokineticist already has a lot of knowledge. If it's written down well, creating a program could be a few lines of writing instead of a cumbersome Excel sheet. While I was injured and rebuilding myself, I learnt a lot about the body, stress and mental fatigue, and the tools that improve all of it: rebuilding the central nervous system (CNS) with dense protocols (a time-based training technique), breathing, journaling, meditation and eating well. I wanted everything in one place.
+>
+> While that was being built, I was a board member of a tennis club, and I still am. Something was missing for small clubs, and even larger ones. The booking systems and user interfaces at every club I'd been with were terrible, member outreach was useless, and communities were left on their own. I wanted to change that, and the booking tool has come a long way in helping boards and tennis communities improve life at the courts. It could serve whole multi-sport clubs too; that's still to be tested.
+>
+> I was a software developer for many years, in C# and WPF, so I knew how hard front ends are to build. At the end of my previous job we were looking at switching to React, and that's when AI started getting good. Not *that* good, but good enough to see where it was going. It wasn't until I'd built both the booking tool and Mindset Method that I realised **anyone can do this if they have the want and the need.**
 
 ## How the course is organised
 
@@ -68,10 +72,9 @@ The course is written to be used alongside an AI assistant. Three habits will ge
 | You'll see | It means |
 |------------|----------|
 | `npm run dev` | A command to type in a terminal |
-| **From the field** | A lesson from the real projects behind this course |
+| **From the author** | Real experience from the apps behind this course |
 | ⚠️ | Something that commonly goes wrong or costs money |
 | 🧪 **Exercise** | Do this before moving on |
-| 📝 **Author's story** | A spot for a personal anecdote (if you fork this course, make it yours) |
 | *Route A / B / C* | Different steps depending on the database you chose in Module 10 |
 
 **Next:** [Module 1: From idea to plan →](./01-idea-to-plan.md)
