@@ -143,7 +143,7 @@ The lockfile then pins the version you actually got, so "allowed" and "installed
 
 ## Which Node version?
 
-Use the **LTS** (long-term support) version from nodejs.org, never the "Current" one. Write it down so your laptop, CI and your host all agree. SlotSnap's CI uses Node 24 ([`ci.yml`](../.github/workflows/ci.yml)). To pin it for everyone, add this to `package.json`; Vercel reads it too:
+Use the **LTS** (long-term support) version from nodejs.org, never the "Current" one. Write it down so your laptop, CI and your host all agree. SlotSnap's CI uses Node 24 ([`ci.yml`](../.github/workflows/ci.yml)), and its `package.json` says so for everyone else, Vercel included:
 
 ```json
 "engines": { "node": ">=24" }
@@ -250,7 +250,7 @@ Then:
 
 1. In `sample-app`, run `npm outdated`, `npm ls react` and `npm view react version`. Explain the difference to yourself.
 2. Run `npm run build`, then `npm run preview`, and open the printed address. That's what your customers get.
-3. Add `"engines": { "node": ">=24" }` to `package.json` and run `npm install`. Did anything change in the lockfile?
+3. Find the `engines` field in SlotSnap's `package.json`. Run `node -v`: does your version satisfy it? Add the same field to your own project.
 4. Ask your AI: *"Which of our dependencies are runtime and which are dev-only? For each runtime one, what would a broken update look like to a customer?"*
 5. Look at your repo's open Dependabot PRs. Sort them using the "when" table above.
 
