@@ -29,6 +29,11 @@
 | `npm run preview` | Serve the production build locally |
 | `npm audit` | Check for known vulnerabilities |
 | `npm outdated` | Show packages with newer versions |
+| `npm ci` | Clean install, exactly what the lockfile says (CI) |
+| `npm update` | Take patch + minor updates within the allowed range |
+| `npm version minor` | Bump your app's version |
+
+What each one means, and when to update: [Module 4c](./04c-npm-and-versions.md).
 
 ## Git
 

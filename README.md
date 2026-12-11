@@ -12,7 +12,7 @@ Written from the experience of shipping a Supabase-based booking tool and *Minds
 |------|---------|
 | **Start** | [0. Welcome](course/00-welcome.md) |
 | **1. Plan** | [1. Idea to plan](course/01-idea-to-plan.md) · [2. Niche & selling](course/02-niche-and-selling.md) |
-| **2. Tools** | [3. Choosing tools](course/03-choosing-tools.md) · [4. Workstation (terminal + VS Code)](course/04-workstation.md) · [4b. Version control with GitHub](course/04b-github-version-control.md) · [5. Working with AI](course/05-working-with-ai.md) · [6. AI skills & skill acquisition](course/06-ai-skills.md) |
+| **2. Tools** | [3. Choosing tools](course/03-choosing-tools.md) · [4. Workstation (terminal + VS Code)](course/04-workstation.md) · [4b. Version control with GitHub](course/04b-github-version-control.md) · [4c. npm, scripts & versions](course/04c-npm-and-versions.md) · [5. Working with AI](course/05-working-with-ai.md) · [6. AI skills & skill acquisition](course/06-ai-skills.md) |
 | **3. Build** | [7. Front-end vocabulary](course/07-frontend-vocabulary.md) · [8. Tailwind basics](course/08-tailwind-basics.md) · [9. Build-along](course/09-build-along.md) |
 | **4. Data: choose your adventure** | [10. Pick your data path](course/10-pick-your-data-path.md) → [🅰️ Supabase](course/10a-route-supabase.md) / [🅱️ Firebase](course/10b-route-firebase.md) / [🅲 Local only](course/10c-route-local-only.md) |
 | **5. Ship** | [11. Deploy & domains](course/11-deploy-and-domains.md) |

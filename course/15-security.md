@@ -56,7 +56,7 @@ This is the heart of the module. Put it in your calendar.
 | **Monthly** | Who has access? (dashboards, GitHub, Vercel, registrar, email) Remove old collaborators | Each service's team/members page |
 | | 2-factor authentication on every account above | Especially **registrar** and **email**: whoever controls those controls everything |
 | | Backups exist **and you've tested a restore** | Restore to a dev project |
-| | `npm outdated`: plan major upgrades | Maintenance sprint |
+| | `npm outdated`: plan major upgrades ([Module 4c](./04c-npm-and-versions.md#updating-dependencies-how)) | Maintenance sprint |
 | **Quarterly** | Full review against the [OWASP Top 10](https://owasp.org/www-project-top-ten/) | Ask your AI to walk through each item for your app; fix findings |
 | | Rotate long-lived keys (server API keys, webhooks secrets) | Generate new → update host env → redeploy → revoke old |
 | | Review data you store: still needed? Delete what you don't need (GDPR "data minimisation") | |
